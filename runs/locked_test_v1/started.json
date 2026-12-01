@@ -1,0 +1,5 @@
+{
+  "pretest_freeze_sha256": "4a2d7e1c0625128cd2e7032d58b72b96c521ac88ad44e1c7d9898a782599c3d0",
+  "started_utc": "2026-11-18T13:13:07.407994+00:00",
+  "scope": "same frozen checkpoints can resume after technical interruption; no test-based selection"
+}

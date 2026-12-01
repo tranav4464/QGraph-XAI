@@ -1,0 +1,356 @@
+{
+  "selection_rule": {
+    "stratification": "within each true class",
+    "correct_median_confidence": "correct prediction closest to median top-class confidence among correct cases; tie by image ID",
+    "confident_error": "incorrect prediction with highest wrong-class confidence; tie by image ID; empty if none",
+    "uncertain_smallest_margin": "remaining case with smallest top-1 minus top-2 probability margin; tie by image ID",
+    "overlap": "case slots are distinct within and across classes",
+    "target_logit": "for each frozen B8 member, explain its final predicted-class logit; for ensemble-selected errors also explain the true-class logit and disclose member/ensemble disagreement"
+  },
+  "coverage": [
+    {
+      "class_name": "dyed-lifted-polyps",
+      "available": 150,
+      "correct": 138,
+      "errors": 12,
+      "filled_slots": [
+        "correct_median_confidence",
+        "confident_error",
+        "uncertain_smallest_margin"
+      ],
+      "empty_slots": []
+    },
+    {
+      "class_name": "dyed-resection-margins",
+      "available": 150,
+      "correct": 133,
+      "errors": 17,
+      "filled_slots": [
+        "correct_median_confidence",
+        "confident_error",
+        "uncertain_smallest_margin"
+      ],
+      "empty_slots": []
+    },
+    {
+      "class_name": "esophagitis",
+      "available": 150,
+      "correct": 113,
+      "errors": 37,
+      "filled_slots": [
+        "correct_median_confidence",
+        "confident_error",
+        "uncertain_smallest_margin"
+      ],
+      "empty_slots": []
+    },
+    {
+      "class_name": "normal-cecum",
+      "available": 150,
+      "correct": 143,
+      "errors": 7,
+      "filled_slots": [
+        "correct_median_confidence",
+        "confident_error",
+        "uncertain_smallest_margin"
+      ],
+      "empty_slots": []
+    },
+    {
+      "class_name": "normal-pylorus",
+      "available": 150,
+      "correct": 148,
+      "errors": 2,
+      "filled_slots": [
+        "correct_median_confidence",
+        "confident_error",
+        "uncertain_smallest_margin"
+      ],
+      "empty_slots": []
+    },
+    {
+      "class_name": "normal-z-line",
+      "available": 150,
+      "correct": 129,
+      "errors": 21,
+      "filled_slots": [
+        "correct_median_confidence",
+        "confident_error",
+        "uncertain_smallest_margin"
+      ],
+      "empty_slots": []
+    },
+    {
+      "class_name": "polyps",
+      "available": 150,
+      "correct": 146,
+      "errors": 4,
+      "filled_slots": [
+        "correct_median_confidence",
+        "confident_error",
+        "uncertain_smallest_margin"
+      ],
+      "empty_slots": []
+    },
+    {
+      "class_name": "ulcerative-colitis",
+      "available": 150,
+      "correct": 147,
+      "errors": 3,
+      "filled_slots": [
+        "correct_median_confidence",
+        "confident_error",
+        "uncertain_smallest_margin"
+      ],
+      "empty_slots": []
+    }
+  ],
+  "cases": [
+    {
+      "case_type": "correct_median_confidence",
+      "class_name": "dyed-lifted-polyps",
+      "image_id": "3f2f0f5d82a0eac09181",
+      "true_class": 0,
+      "predicted_class": 0,
+      "confidence": 0.7854134440422058,
+      "margin_top1_top2": 0.7031236030161381,
+      "correct": true
+    },
+    {
+      "case_type": "confident_error",
+      "class_name": "dyed-lifted-polyps",
+      "image_id": "878d36cf17326b48fbda",
+      "true_class": 0,
+      "predicted_class": 1,
+      "confidence": 0.71677232782046,
+      "margin_top1_top2": 0.5764399636536837,
+      "correct": false
+    },
+    {
+      "case_type": "uncertain_smallest_margin",
+      "class_name": "dyed-lifted-polyps",
+      "image_id": "ae4d8b0f723541a05a2d",
+      "true_class": 0,
+      "predicted_class": 1,
+      "confidence": 0.4315772106250127,
+      "margin_top1_top2": 0.007737421741088213,
+      "correct": false
+    },
+    {
+      "case_type": "correct_median_confidence",
+      "class_name": "dyed-resection-margins",
+      "image_id": "0f8404e4923c1bab19e7",
+      "true_class": 1,
+      "predicted_class": 1,
+      "confidence": 0.7246315677960714,
+      "margin_top1_top2": 0.6157774614791076,
+      "correct": true
+    },
+    {
+      "case_type": "confident_error",
+      "class_name": "dyed-resection-margins",
+      "image_id": "ec9a295d6e4c36d40f6b",
+      "true_class": 1,
+      "predicted_class": 0,
+      "confidence": 0.795606255531311,
+      "margin_top1_top2": 0.7140152615805467,
+      "correct": false
+    },
+    {
+      "case_type": "uncertain_smallest_margin",
+      "class_name": "dyed-resection-margins",
+      "image_id": "2791647c9fb4897b2568",
+      "true_class": 1,
+      "predicted_class": 0,
+      "confidence": 0.3941320478916168,
+      "margin_top1_top2": 0.010457937916119875,
+      "correct": false
+    },
+    {
+      "case_type": "correct_median_confidence",
+      "class_name": "esophagitis",
+      "image_id": "58dd362b74f58afd4cbc",
+      "true_class": 2,
+      "predicted_class": 2,
+      "confidence": 0.7803687254587809,
+      "margin_top1_top2": 0.7229227672020594,
+      "correct": true
+    },
+    {
+      "case_type": "confident_error",
+      "class_name": "esophagitis",
+      "image_id": "b223a7f0579cdca58b4c",
+      "true_class": 2,
+      "predicted_class": 5,
+      "confidence": 0.6627824803193411,
+      "margin_top1_top2": 0.5395267227043709,
+      "correct": false
+    },
+    {
+      "case_type": "uncertain_smallest_margin",
+      "class_name": "esophagitis",
+      "image_id": "65ff97c1121184a36803",
+      "true_class": 2,
+      "predicted_class": 2,
+      "confidence": 0.45195754058659077,
+      "margin_top1_top2": 0.0011554118245840073,
+      "correct": true
+    },
+    {
+      "case_type": "correct_median_confidence",
+      "class_name": "normal-cecum",
+      "image_id": "6bfdda7d0946eb8595c1",
+      "true_class": 3,
+      "predicted_class": 3,
+      "confidence": 0.6199996173381805,
+      "margin_top1_top2": 0.45987865660087357,
+      "correct": true
+    },
+    {
+      "case_type": "confident_error",
+      "class_name": "normal-cecum",
+      "image_id": "088ffeccfe99071c050c",
+      "true_class": 3,
+      "predicted_class": 6,
+      "confidence": 0.6213588416576385,
+      "margin_top1_top2": 0.4618990888508657,
+      "correct": false
+    },
+    {
+      "case_type": "uncertain_smallest_margin",
+      "class_name": "normal-cecum",
+      "image_id": "319138611209ec713fb9",
+      "true_class": 3,
+      "predicted_class": 7,
+      "confidence": 0.4583525061607361,
+      "margin_top1_top2": 0.028012231613198935,
+      "correct": false
+    },
+    {
+      "case_type": "correct_median_confidence",
+      "class_name": "normal-pylorus",
+      "image_id": "0993021bdb7286b85ecc",
+      "true_class": 4,
+      "predicted_class": 4,
+      "confidence": 0.7877869208653768,
+      "margin_top1_top2": 0.691515201702714,
+      "correct": true
+    },
+    {
+      "case_type": "confident_error",
+      "class_name": "normal-pylorus",
+      "image_id": "1b1afb8e66bc4aa2234b",
+      "true_class": 4,
+      "predicted_class": 2,
+      "confidence": 0.37867623202813167,
+      "margin_top1_top2": 0.1361401482330014,
+      "correct": false
+    },
+    {
+      "case_type": "uncertain_smallest_margin",
+      "class_name": "normal-pylorus",
+      "image_id": "4439c3bdf3028b026066",
+      "true_class": 4,
+      "predicted_class": 6,
+      "confidence": 0.24993157324691614,
+      "margin_top1_top2": 0.026080508716404438,
+      "correct": false
+    },
+    {
+      "case_type": "correct_median_confidence",
+      "class_name": "normal-z-line",
+      "image_id": "c442e3ede53cf99c56f5",
+      "true_class": 5,
+      "predicted_class": 5,
+      "confidence": 0.6438188453515371,
+      "margin_top1_top2": 0.5133344816664855,
+      "correct": true
+    },
+    {
+      "case_type": "confident_error",
+      "class_name": "normal-z-line",
+      "image_id": "d62d842cb3823835e82a",
+      "true_class": 5,
+      "predicted_class": 2,
+      "confidence": 0.785941998163859,
+      "margin_top1_top2": 0.6924382034533967,
+      "correct": false
+    },
+    {
+      "case_type": "uncertain_smallest_margin",
+      "class_name": "normal-z-line",
+      "image_id": "55d35bd69583053d2d04",
+      "true_class": 5,
+      "predicted_class": 2,
+      "confidence": 0.4652161126335462,
+      "margin_top1_top2": 0.022001477424055338,
+      "correct": false
+    },
+    {
+      "case_type": "correct_median_confidence",
+      "class_name": "polyps",
+      "image_id": "efd5c548a1a5fc724e98",
+      "true_class": 6,
+      "predicted_class": 6,
+      "confidence": 0.6964369416236877,
+      "margin_top1_top2": 0.5250729721592506,
+      "correct": true
+    },
+    {
+      "case_type": "confident_error",
+      "class_name": "polyps",
+      "image_id": "7431a695b61fb1c8e207",
+      "true_class": 6,
+      "predicted_class": 7,
+      "confidence": 0.7917704085508982,
+      "margin_top1_top2": 0.6353839059981207,
+      "correct": false
+    },
+    {
+      "case_type": "uncertain_smallest_margin",
+      "class_name": "polyps",
+      "image_id": "c461dd359d92bf8724f6",
+      "true_class": 6,
+      "predicted_class": 6,
+      "confidence": 0.4421313392619292,
+      "margin_top1_top2": 0.035054451475540815,
+      "correct": true
+    },
+    {
+      "case_type": "correct_median_confidence",
+      "class_name": "ulcerative-colitis",
+      "image_id": "f8035d76e997c631c554",
+      "true_class": 7,
+      "predicted_class": 7,
+      "confidence": 0.7907602886358897,
+      "margin_top1_top2": 0.6360758633042375,
+      "correct": true
+    },
+    {
+      "case_type": "confident_error",
+      "class_name": "ulcerative-colitis",
+      "image_id": "46395ab53adce7a6142a",
+      "true_class": 7,
+      "predicted_class": 6,
+      "confidence": 0.4525273044904073,
+      "margin_top1_top2": 0.29931335818158306,
+      "correct": false
+    },
+    {
+      "case_type": "uncertain_smallest_margin",
+      "class_name": "ulcerative-colitis",
+      "image_id": "123e5363d11805259ac0",
+      "true_class": 7,
+      "predicted_class": 0,
+      "confidence": 0.23258240489910045,
+      "margin_top1_top2": 0.02799858245998621,
+      "correct": false
+    }
+  ],
+  "split": "test",
+  "prediction_csv": "runs\\locked_test_v1\\B8_ensemble_predictions.csv",
+  "prediction_sha256": "957bc7190e0492145443fe8d9a5ad0d7e1e170d31eab58d34e1076c497b2b828",
+  "manifest_sha256": "3598d52a413cb94091fba45f66800ae0b245b592b05184678f37178d97b78a8c",
+  "pretest_freeze_sha256": "4a2d7e1c0625128cd2e7032d58b72b96c521ac88ad44e1c7d9898a782599c3d0",
+  "scope": "deterministic case selection from saved real-image predictions; no image or heatmap inspection"
+}

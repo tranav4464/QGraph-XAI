@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "scope": "all frozen real-test attribution JSON artifacts and saved metadata; no image pixels loaded",
+  "report_sha256": "fef89e6761536f366b1f12060a1e6ba3c4107800162952d9cdd1399e63d573bf",
+  "case_count": 24,
+  "member_count": 3,
+  "target_explanation_count": 119,
+  "shap_maps_below_predeclared_stability": 117,
+  "cam_maps_failing_predeclared_randomization": 1,
+  "interpretation_limit": "Integrity and numerical sanity do not establish clinical lesion localization"
+}
