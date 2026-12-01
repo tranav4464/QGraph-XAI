@@ -6,15 +6,15 @@ Author and project records retained outside the manuscript PDF.
 
 | Claim or procedure | Authoritative artifact | Status |
 |---|---|---|
-| Archive, quarantine, locked duplicate groups | [Phase 3 report](reports/dataset_integrity.md), `data/phase3/split_lock.json`, [split verifier](verify_data_split.py) | Verified |
-| Real-image shape/gradient/resource mechanics | [Phase 4 report](reports/baseline_experiments.md), `results/raw/phase4_real_train_check_batch4.json`, [Phase 6 report](reports/quantum_circuit.md) | Verified mechanics only |
+| Archive, quarantine, locked duplicate groups | [Archived Phase 3 report](archive/phase_reports/dataset_integrity.md), `artifact/data/phase3/split_lock.json`, `artifact/verify_data_split.py` | Verified |
+| Real-image shape/gradient/resource mechanics | [Archived Phase 4 report](archive/phase_reports/baseline_experiments.md), `artifact/results/raw/phase4/`, [archived Phase 6 report](archive/phase_reports/quantum_circuit.md) | Verified mechanics only |
 | Validation-only arm selection and frozen scope | `pretest_evaluation_freeze.json`, [validation-freeze script](freeze_validation_selection.py), Phase 4–7 reports | Completed before test access; selection evidence is preserved with configuration and source hashes. |
 | Architecture, graph, circuit and results figures | [figure/source builder](build_model_showcase_notebook.py), [method-figure script](figures/generate_method_figures.py) | Source code and frozen artifacts identified; regeneration status recorded in the Phase 11 figure audit |
-| Reproducible notebook regeneration and development execution | [Notebook builder](build_reproducibility_notebook.py), [execution verifier](verify_notebook_execution.py), `runs/notebook_execution_check.json` | The companion executes its selected reproducibility checks using real training-split images. Final manuscript tables are sourced from frozen JSON rather than regenerated during narrative writing. |
+| Reproducible notebook regeneration and development execution | `artifact/tools/build_reproducibility_notebook.py`, `artifact/tools/verify_notebook_execution.py` and the companion notebook | The companion executes its selected reproducibility checks using real training-split images. Execution logs are generated locally and are not part of the frozen result package. Final manuscript tables are sourced from frozen JSON rather than regenerated during narrative writing. |
 | Arm-level validation selection and primary comparator | [freeze script](freeze_validation_selection.py), `pretest_evaluation_freeze.json` | Verified; B2 primary comparator |
 | One-time test metrics, paired interval and robustness | [locked evaluator](evaluate_locked_test.py), `results/derived/locked_test_v1_metrics.json` | Verified |
 | Final Grad-CAM and SHAP interpretation | [explanation code](qgraph_xai/explain.py), `results/audits/locked_test_v1_explanations/report.json`, independent audit | Verified integrity; observed stability results bound interpretation |
-| References | [BibTeX](manuscript_references.bib), [source verification log](bibliography_verification.md) | Core citations checked; final audit pending |
+| References | [BibTeX](../literature/qgraph_xai_references.bib), [source verification log](bibliography_verification.md) | Core citations checked |
 
 The supplementary reproducibility package should include the locked manifests/hashes, exact configurations, run logs and run records, per-image predictions, figure-generation code, environment lock, real-image implementation checks, the executable companion notebook, and instructions for regenerating computationally intensive steps. Release locations and any checkpoint-distribution terms must be finalized truthfully before submission.
 

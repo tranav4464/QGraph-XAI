@@ -49,7 +49,7 @@ Build the manuscript from `manuscript/` with `latexmk -pdf main.tex`. Figure-gen
 `RESULT_MANIFEST.sha256` records SHA-256 digests for tracked Git content. Regenerate it only after staging the intended release changes:
 
 ```text
-python -m artifact.tools.make_manifest
+python -m artifact.tools.generate_integrity_manifest
 ```
 
 Do not edit recorded result files while preparing a manuscript revision. If a result changes, rerun the relevant audit and regenerate the manifest.
