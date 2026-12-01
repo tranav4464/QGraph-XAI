@@ -15,6 +15,43 @@ Research implementation for eight-class gastrointestinal endoscopic image classi
 - `runs/locked_test_v1/`: frozen aggregate metrics, ensemble and individual-seed predictions, and explanation JSON records. These support independent checks of the reported locked-test results.
 - `QGraph_XAI_internal_reproducibility_notes.md`: claim-to-artifact mapping and the recorded evaluation sequence.
 - `figures/`: selected scripts for generating method figures.
+- `runs/phase4/` and `runs/phase7/`: per-run configuration, training history, selection record and validation predictions for available runs.
+- `manuscript/`: LaTeX manuscript and its figure assets; `references.bib` is in the repository root.
+- `CITATION.cff`: citation metadata for the research software.
+
+## Verify the reported results
+
+Python 3 is sufficient for this check; no packages, images, GPU, or trained models are required:
+
+```sh
+python verify_results.py
+```
+
+The script checks every frozen ensemble prediction against the test manifest and verifies its probabilities, predicted class, confusion matrix, accuracy and macro-F1 against `metrics.json` for all 12 reported arms. This checks the consistency of the stored results; it does not rerun model inference, the bootstrap, robustness analysis, or explanation checks.
+
+## Build the manuscript
+
+With a LaTeX distribution containing `latexmk`, `pdflatex` and BibTeX, from the repository root:
+
+```sh
+cd manuscript
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
+
+This creates `manuscript/main.pdf`. The manuscript and author declarations are an author-review draft and must be checked before public release or submission. Figure assets are included for the manuscript build; complete regeneration of every figure from raw evidence is not yet verified.
+
+## Environment and training
+
+The recorded environment uses Python 3.10. A starting point for recreating it is:
+
+```sh
+python -m venv .venv
+python -m pip install -r requirements.lock.txt
+python train_phase4.py --help
+python evaluate_locked_test.py --help
+```
+
+Activate the virtual environment for your operating system before installing dependencies. Inspect the per-run `config.json` files and the freeze record for the original settings. Dataset paths and pretrained weight availability must be configured for the local machine. Installing the lock file and repeating the full training workflow in a fresh environment has not yet been tested for this repository.
 
 ## Data and execution
 

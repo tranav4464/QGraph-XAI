@@ -1,0 +1,10 @@
+{
+  "run_name": "B1_seed23_lr3e-04",
+  "selected_stage": "B",
+  "selected_epoch": 15,
+  "selected_macro_f1": 0.8934031979131449,
+  "selected_cross_entropy": 0.28554517110188804,
+  "seconds": 8447.68,
+  "checkpoint": "runs\\phase4\\B1_seed23_lr3e-04\\selected.pt",
+  "status": "complete"
+}

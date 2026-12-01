@@ -1,0 +1,10 @@
+{
+  "run_name": "A3_seed47_lr3e-04",
+  "selected_stage": "B",
+  "selected_epoch": 2,
+  "selected_macro_f1": 0.7304126862726603,
+  "selected_cross_entropy": 0.7578274027506511,
+  "seconds": 6702.04,
+  "checkpoint": "runs\\phase7\\A3_seed47_lr3e-04\\selected.pt",
+  "status": "complete"
+}

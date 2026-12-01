@@ -1,0 +1,23 @@
+{
+  "arm": "B1",
+  "seed": 47,
+  "head_lr": 0.0001,
+  "batch": 4,
+  "effective_batch": 16,
+  "workers": 0,
+  "max_a": 30,
+  "max_b": 20,
+  "patience": 8,
+  "pilot": false,
+  "pilot_limit": null,
+  "pilot_tag": null,
+  "allow_cpu": false,
+  "run_name": "B1_seed47_lr1e-04",
+  "python": "3.10.11",
+  "torch": "2.8.0+cu128",
+  "torchvision": "0.23.0+cu128",
+  "cuda_runtime": "12.8",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "split_lock_sha256": "503ed2a853b27a60fda6746f5895b45b458d3dee83281b077b9238cf35c4cc27"
+}

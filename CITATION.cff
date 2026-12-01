@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, cite this repository and the paper when published."
+title: "QGraph-XAI: A Dual-Backbone Graph-Quantum Framework with Explainable AI for Eight-Class Gastrointestinal Endoscopic Image Classification"
+type: software
+authors:
+  - family-names: Tyagi
+    given-names: Tranav
+  - family-names: Sinha
+    given-names: Anurag
+  - family-names: Anabousi
+    given-names: Wael
+  - family-names: Lasisi
+    given-names: Ayodele
+  - family-names: Aseere
+    given-names: Ali M.
+  - family-names: Abdulmughni
+    given-names: Husam H.
+repository-code: "https://github.com/tranav4464/QGraph-XAI"

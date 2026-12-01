@@ -1,0 +1,8 @@
+{
+  "run_name": "B1_seed11_lr3e-04",
+  "selected_macro_f1": 0.89258555199125,
+  "selected_cross_entropy": 0.2963010199864705,
+  "seconds": 8873.18,
+  "checkpoint": "runs\\phase4\\B1_seed11_lr3e-04\\selected.pt",
+  "status": "complete"
+}
