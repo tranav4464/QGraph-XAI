@@ -1,0 +1,13 @@
+image_id_a,image_id_b,label_a,label_b,reason
+84d1875b8cfc0ce7b96f,c526423934d00cfb4e00,dyed-lifted-polyps,dyed-resection-margins,same_sha256
+2adaa3436f028bfe2473,5121d9fa6bdb4a01a3ed,dyed-resection-margins,dyed-resection-margins,same_sha256
+3641ced2553729c5807f,1902f4ed639c4583ff5c,dyed-resection-margins,dyed-resection-margins,same_sha256
+41c7446b663e3bf0e816,673c5f5d631e7bb6c179,normal-pylorus,normal-pylorus,same_sha256
+cdad54b0cf99b5ef7f8c,d9a56ff7a7495b6b8aac,polyps,polyps,same_sha256
+eadaecd20ac144d0aa33,e0fba42484078fbf5b5a,polyps,polyps,same_sha256
+f0b56c9f0a3629726d4d,544044f9b2713e558e0e,polyps,polyps,same_sha256
+e936414887fc555e390c,732f9f60b24713d591d4,ulcerative-colitis,ulcerative-colitis,same_sha256
+e80fc1bd57ace66b8cdc,84ef6cfc7d2237a8607f,ulcerative-colitis,ulcerative-colitis,same_sha256
+7584e9dd6e9811e70f69,aab75aa060c2bd9bd5e2,ulcerative-colitis,ulcerative-colitis,same_sha256
+d33c0d38d45b31d7cbf8,2784f7475c388b8ff44a,ulcerative-colitis,ulcerative-colitis,same_sha256
+c87b5229c419e9516f28,fa40640287757f83f82d,ulcerative-colitis,ulcerative-colitis,same_sha256

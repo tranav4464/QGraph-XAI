@@ -1,0 +1,124 @@
+{
+  "status": "trained_validation_mechanics_checked",
+  "source_split": "validation queries, fixed real training references",
+  "trained_b8_run": "B8_seed11_lr3e-04",
+  "trained_validation_report": "C:\\Users\\TRANAV\\OneDrive\\Desktop\\Research Papers\\QGraph-XAI\\runs\\phase8_trained_validation_explanations\\B8_seed11_lr3e-04\\refs10_paths4_pilot\\report.json",
+  "trained_validation_report_sha256": "284631d74daa01114d881a31e8937858f87c8d3ef10e56328f2ce600bbd59b34",
+  "b8_checkpoint_sha256": "94d03149e89bd6a256802203ee1ce0e0c6621bb8533c512d7a47db05b633a300",
+  "b8_validation_predictions_sha256": "e291be3507a3af622c4869a4ca4bc8e069f89939d6a10000e1cc2050ab5e00f6",
+  "validation_manifest_sha256": "323b61ff7898bf477b74e54d46d8d95adcdfddef700335b8386a2da35755d927",
+  "shap_background_sha256": "fb9a37701d137b68fbc3ed29004c10bd8cb85e34937e663ab0fe6c72daefc588",
+  "reference_ids": [
+    "dd5812730b90b1b03152",
+    "5c59b9169d99ba212cd7",
+    "a855b6d728cd447c0c28",
+    "f691a9fb0c3e20dcb138",
+    "252b973500ebd53f4daf",
+    "ed558181eb2976de0566",
+    "15d2bddd2d27427a5a06",
+    "7bba58674fb240fe533e",
+    "95302e4e4079398304bd",
+    "31ece3dc0d9174b12e26"
+  ],
+  "reference_count": 10,
+  "paths_per_reference": 4,
+  "shap_model_evaluations_per_run": 2000,
+  "shap_order_seeds": [
+    20261103,
+    20261104
+  ],
+  "final_case_rule": {
+    "stratification": "within each true class",
+    "correct_median_confidence": "correct prediction closest to median top-class confidence among correct cases; tie by image ID",
+    "confident_error": "incorrect prediction with highest wrong-class confidence; tie by image ID; empty if none",
+    "uncertain_smallest_margin": "remaining case with smallest top-1 minus top-2 probability margin; tie by image ID",
+    "overlap": "case slots are distinct within and across classes",
+    "target_logit": "for each frozen B8 member, explain its final predicted-class logit; for ensemble-selected errors also explain the true-class logit and disclose member/ensemble disagreement"
+  },
+  "final_scope": "all deterministic per-class correct/error/uncertain cases, all three frozen B8 seed models",
+  "stability_thresholds_set_before_trained_run": {
+    "shap_spearman_min": 0.7,
+    "shap_top10_overlap_min": 7,
+    "gradcam_randomized_head_spearman_max_exclusive": 0.8
+  },
+  "shap_summary": [
+    {
+      "image_id": "34cd2329fc45b85f76c0",
+      "spearman": 0.2889795918367347,
+      "top10_overlap": 4,
+      "additivity_residuals": [
+        0.0,
+        -8.881784197001252e-16
+      ],
+      "top_minus_bottom_drop": 1.4081731617450715
+    },
+    {
+      "image_id": "b294fe390370cf0138b9",
+      "spearman": 0.2755102040816326,
+      "top10_overlap": 4,
+      "additivity_residuals": [
+        -8.881784197001252e-16,
+        0.0
+      ],
+      "top_minus_bottom_drop": 0.7332701683044434
+    },
+    {
+      "image_id": "549257e028d0f7583387",
+      "spearman": 0.31,
+      "top10_overlap": 3,
+      "additivity_residuals": [
+        4.440892098500626e-16,
+        4.440892098500626e-16
+      ],
+      "top_minus_bottom_drop": 0.5709916010499001
+    }
+  ],
+  "gradcam_summary": [
+    {
+      "image_id": "34cd2329fc45b85f76c0",
+      "backbone": "efficientnet_b3",
+      "randomized_head_spearman": -0.33999234695840574,
+      "top10_overlap": 4,
+      "top_minus_bottom_drop": 1.075081017613411
+    },
+    {
+      "image_id": "34cd2329fc45b85f76c0",
+      "backbone": "resnet50",
+      "randomized_head_spearman": 0.3965916548515171,
+      "top10_overlap": 3,
+      "top_minus_bottom_drop": -0.2767526388168335
+    },
+    {
+      "image_id": "b294fe390370cf0138b9",
+      "backbone": "efficientnet_b3",
+      "randomized_head_spearman": -0.3063504943638256,
+      "top10_overlap": 2,
+      "top_minus_bottom_drop": -0.11034483909606929
+    },
+    {
+      "image_id": "b294fe390370cf0138b9",
+      "backbone": "resnet50",
+      "randomized_head_spearman": 0.4802755961406672,
+      "top10_overlap": 4,
+      "top_minus_bottom_drop": -0.3385106801986695
+    },
+    {
+      "image_id": "549257e028d0f7583387",
+      "backbone": "efficientnet_b3",
+      "randomized_head_spearman": 0.3152121228608042,
+      "top10_overlap": 6,
+      "top_minus_bottom_drop": -0.33658322095870974
+    },
+    {
+      "image_id": "549257e028d0f7583387",
+      "backbone": "resnet50",
+      "randomized_head_spearman": -0.1571524569087641,
+      "top10_overlap": 3,
+      "top_minus_bottom_drop": 0.5145921230316162
+    }
+  ],
+  "shap_order_stable": false,
+  "gradcam_head_randomization_sensitive": true,
+  "interpretation": "unstable_or_sanity_warning_descriptive_only",
+  "limit": "Even stable technical attributions are not clinically validated lesion localizations; report weak/negative checks"
+}

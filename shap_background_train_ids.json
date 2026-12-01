@@ -1,0 +1,82 @@
+{
+  "scope": "ten real training images only; one per eight classes plus one each from two seeded extra classes",
+  "seed": 20261103,
+  "extra_classes": [
+    "dyed-resection-margins",
+    "polyps"
+  ],
+  "train_manifest_sha256": "a993f13837ce11c235d0c0e5ef4f38fba661b1b5fd3e16b7244f2b32f9daa914",
+  "images": [
+    {
+      "image_id": "dd5812730b90b1b03152",
+      "label": "dyed-lifted-polyps",
+      "group_id": "dd5812730b90b1b03152",
+      "archive_path": "kvasir-dataset-v2/dyed-lifted-polyps/e57ec79a-22b8-47ce-a9cc-592e81c30586.jpg",
+      "sha256": "6a9a6793605f9c7653cace8582625d7e397c623464f870d78324b8f732228a32"
+    },
+    {
+      "image_id": "5c59b9169d99ba212cd7",
+      "label": "dyed-resection-margins",
+      "group_id": "5c59b9169d99ba212cd7",
+      "archive_path": "kvasir-dataset-v2/dyed-resection-margins/1e557e4e-e366-4cc2-81e2-b1faa89bdfef.jpg",
+      "sha256": "d1df4a37e1260da4a4965ffa7a1ec837cfa922f9dd38ad6970cf7400cfac85ce"
+    },
+    {
+      "image_id": "a855b6d728cd447c0c28",
+      "label": "dyed-resection-margins",
+      "group_id": "a855b6d728cd447c0c28",
+      "archive_path": "kvasir-dataset-v2/dyed-resection-margins/7b955e96-55f2-436e-83e1-5f11ab9a947d.jpg",
+      "sha256": "d24feabbc6bcf1c3fcb93bada7c76f5f575050f87129efcfd2d093d324999e55"
+    },
+    {
+      "image_id": "f691a9fb0c3e20dcb138",
+      "label": "esophagitis",
+      "group_id": "f691a9fb0c3e20dcb138",
+      "archive_path": "kvasir-dataset-v2/esophagitis/aa29a8de-681d-43a2-a149-b40c85c8c4b9.jpg",
+      "sha256": "2127d306b165df805ca709e6e584cbb31bffafa6dcd06a161fbdfe62619adfec"
+    },
+    {
+      "image_id": "252b973500ebd53f4daf",
+      "label": "normal-cecum",
+      "group_id": "252b973500ebd53f4daf",
+      "archive_path": "kvasir-dataset-v2/normal-cecum/761a3e44-794e-40ff-b87d-f7d6711825aa.jpg",
+      "sha256": "bb66d20f6479019fa3bc038367906e222b3dabbd6a800b3d0b22d0c7476f06ad"
+    },
+    {
+      "image_id": "ed558181eb2976de0566",
+      "label": "normal-pylorus",
+      "group_id": "ed558181eb2976de0566",
+      "archive_path": "kvasir-dataset-v2/normal-pylorus/e7a29e8c-682c-4989-8285-a9d32f53e913.jpg",
+      "sha256": "f20f84e322bbbbeaafd8caf986e944df28e62e7c10c6a12bd15f0f5dc3257f9a"
+    },
+    {
+      "image_id": "15d2bddd2d27427a5a06",
+      "label": "normal-z-line",
+      "group_id": "15d2bddd2d27427a5a06",
+      "archive_path": "kvasir-dataset-v2/normal-z-line/e987b209-17d6-4fd0-adba-b8f71a5c94b5.jpg",
+      "sha256": "5e6afad0ecb80088603eecea68510dc3ad94019cc48d67ead78f32cfd5dafe92"
+    },
+    {
+      "image_id": "7bba58674fb240fe533e",
+      "label": "polyps",
+      "group_id": "7bba58674fb240fe533e",
+      "archive_path": "kvasir-dataset-v2/polyps/12efbc82-6ef3-483e-a657-5c3724bd4a56.jpg",
+      "sha256": "184df0d6096239b5407e4c58aa66e8c4212d8afcbabf51720212e6bc96100944"
+    },
+    {
+      "image_id": "95302e4e4079398304bd",
+      "label": "polyps",
+      "group_id": "95302e4e4079398304bd",
+      "archive_path": "kvasir-dataset-v2/polyps/80a0585e-bee1-4e9a-93c4-895fc3499561.jpg",
+      "sha256": "01a58025e60721bed664283ef292dcba738b1024482a9249417ba1d9ed5620ef"
+    },
+    {
+      "image_id": "31ece3dc0d9174b12e26",
+      "label": "ulcerative-colitis",
+      "group_id": "31ece3dc0d9174b12e26",
+      "archive_path": "kvasir-dataset-v2/ulcerative-colitis/7d3c6073-57ef-4591-a7ff-22bb2e6504c9.jpg",
+      "sha256": "d53e20f95418136ee1838dc3ae8f5696f2d4720259ca25896f41c3c6e3a8ce34"
+    }
+  ],
+  "usage": "Fixed reference set for 7x7 input-region SHAP; no model or validation score used in selection"
+}

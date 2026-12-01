@@ -1,0 +1,53 @@
+{
+  "method": "224x224 resized BGR to HSV; lower-left 112x78; H35..95, S>=60, V>=40; positive if region fraction>=0.05. Exploratory screen, not validated overlay segmentation.",
+  "by_class": {
+    "dyed-lifted-polyps": {
+      "n": 1000,
+      "green_screen_positive": 770,
+      "green_screen_positive_fraction": 0.77,
+      "mean_black_corner_fraction": 0.8257404800000009
+    },
+    "dyed-resection-margins": {
+      "n": 1000,
+      "green_screen_positive": 803,
+      "green_screen_positive_fraction": 0.803,
+      "mean_black_corner_fraction": 0.8252109599999992
+    },
+    "esophagitis": {
+      "n": 1000,
+      "green_screen_positive": 0,
+      "green_screen_positive_fraction": 0.0,
+      "mean_black_corner_fraction": 0.5952849800000009
+    },
+    "normal-cecum": {
+      "n": 1000,
+      "green_screen_positive": 983,
+      "green_screen_positive_fraction": 0.983,
+      "mean_black_corner_fraction": 0.7689175299999991
+    },
+    "normal-pylorus": {
+      "n": 1000,
+      "green_screen_positive": 0,
+      "green_screen_positive_fraction": 0.0,
+      "mean_black_corner_fraction": 0.5958537900000017
+    },
+    "normal-z-line": {
+      "n": 1000,
+      "green_screen_positive": 0,
+      "green_screen_positive_fraction": 0.0,
+      "mean_black_corner_fraction": 0.6171099700000013
+    },
+    "polyps": {
+      "n": 1000,
+      "green_screen_positive": 522,
+      "green_screen_positive_fraction": 0.522,
+      "mean_black_corner_fraction": 0.8226521700000005
+    },
+    "ulcerative-colitis": {
+      "n": 1000,
+      "green_screen_positive": 332,
+      "green_screen_positive_fraction": 0.332,
+      "mean_black_corner_fraction": 0.8339617099999991
+    }
+  }
+}

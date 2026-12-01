@@ -1,0 +1,50 @@
+{
+  "pipeline_version": "0.3.0",
+  "pipeline_sha256": "bf98d6e54fde3cc55de1442ea95a7f675f0cd08a9a76dd653e7768a2ef48ca65",
+  "quarantined_images": 2,
+  "quarantine_sha256": "46658ffab437663d74bcb6dabd1d2cb4c85241fdf2f9577eb78b02c73e706a7f",
+  "decision_sha256": "4bebb7881fd4c6ffdb950ac39f22057e79b7e6c3615fa10c2d938f964050a440",
+  "chosen_order_seed": 20261102,
+  "split_sizes": {
+    "train": 5598,
+    "val": 1200,
+    "test": 1200
+  },
+  "class_counts": {
+    "train": {
+      "dyed-lifted-polyps": 699,
+      "dyed-resection-margins": 699,
+      "esophagitis": 700,
+      "normal-cecum": 700,
+      "normal-pylorus": 700,
+      "normal-z-line": 700,
+      "polyps": 700,
+      "ulcerative-colitis": 700
+    },
+    "val": {
+      "dyed-lifted-polyps": 150,
+      "dyed-resection-margins": 150,
+      "esophagitis": 150,
+      "normal-cecum": 150,
+      "normal-pylorus": 150,
+      "normal-z-line": 150,
+      "polyps": 150,
+      "ulcerative-colitis": 150
+    },
+    "test": {
+      "dyed-lifted-polyps": 150,
+      "dyed-resection-margins": 150,
+      "esophagitis": 150,
+      "normal-cecum": 150,
+      "normal-pylorus": 150,
+      "normal-z-line": 150,
+      "polyps": 150,
+      "ulcerative-colitis": 150
+    }
+  },
+  "manifest_sha256": {
+    "train": "a993f13837ce11c235d0c0e5ef4f38fba661b1b5fd3e16b7244f2b32f9daa914",
+    "val": "323b61ff7898bf477b74e54d46d8d95adcdfddef700335b8386a2da35755d927",
+    "test": "3598d52a413cb94091fba45f66800ae0b245b592b05184678f37178d97b78a8c"
+  }
+}

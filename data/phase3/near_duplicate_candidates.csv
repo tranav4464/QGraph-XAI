@@ -1,0 +1,150 @@
+image_id_a,image_id_b,label_a,label_b,phash_distance,ssim_256,decision,notes
+d455631e81c9dea98bcb,8ee374219c0dcd249c93,dyed-lifted-polyps,ulcerative-colitis,4,0.4819,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+24508b56ca2ac00361a4,605ce37f903353b948f5,dyed-lifted-polyps,dyed-resection-margins,4,0.3573,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+ff1779736010451766a3,fbe272e676ad7f156837,dyed-lifted-polyps,dyed-resection-margins,4,0.5686,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+ff1779736010451766a3,aa3c8e9d6a7a51111fc8,dyed-lifted-polyps,normal-cecum,4,0.5971,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+f65b47b267d7a72f3b90,545676e7eff10519fc1a,dyed-lifted-polyps,dyed-lifted-polyps,0,0.9959,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+c4feb297be0d03c4a1ef,38b58daf35a76876b2db,dyed-lifted-polyps,dyed-resection-margins,4,0.5654,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+c4feb297be0d03c4a1ef,8d242d6272ba564b9eee,dyed-lifted-polyps,ulcerative-colitis,4,0.4248,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+c4feb297be0d03c4a1ef,9772f878f67fde019e72,dyed-lifted-polyps,ulcerative-colitis,4,0.4252,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+ab34c2eeb41631176d88,3eb11e85b13fdb0b3831,dyed-lifted-polyps,dyed-lifted-polyps,4,0.4395,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+ab34c2eeb41631176d88,b587a90aa9d645c4fee4,dyed-lifted-polyps,polyps,4,0.5094,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+ab34c2eeb41631176d88,da508989851602fe8cba,dyed-lifted-polyps,polyps,4,0.4356,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+ab34c2eeb41631176d88,6cddb6d74d0935ae92f3,dyed-lifted-polyps,ulcerative-colitis,4,0.4668,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+ab34c2eeb41631176d88,d4f8ab7d04f3859459ae,dyed-lifted-polyps,ulcerative-colitis,2,0.5830,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+ab34c2eeb41631176d88,d16152e266747089535f,dyed-lifted-polyps,ulcerative-colitis,4,0.4518,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+e716ada72810a22646e5,fbe272e676ad7f156837,dyed-lifted-polyps,dyed-resection-margins,4,0.6048,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+4561d60474841a4d6f5f,b2a091fb9a2fa3ba905b,dyed-lifted-polyps,dyed-resection-margins,4,0.5900,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+e44465ec78c3901c4be2,da508989851602fe8cba,dyed-lifted-polyps,polyps,4,0.4416,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+e44465ec78c3901c4be2,d16152e266747089535f,dyed-lifted-polyps,ulcerative-colitis,4,0.4461,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+535c67e6187a6aade6c7,c316f3a2621ce0ff1c0f,dyed-lifted-polyps,ulcerative-colitis,4,0.5006,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+9ed03b822fa07ba8257e,c2db61ed172da8b56fc9,dyed-lifted-polyps,dyed-resection-margins,4,0.3285,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+acc1a5432822147ad089,f9bf15d1ff2dd1da6e6a,dyed-resection-margins,normal-cecum,4,0.5025,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+edce18f6105b4ec0cecd,6d142199a14837a47c58,dyed-resection-margins,dyed-resection-margins,0,0.9933,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+56d7cd660ab0fa81c5d0,b57fa1decb4e1c34e761,dyed-resection-margins,dyed-resection-margins,4,0.6120,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+a3a5d046a3a93862f109,f8c26c74106da050e52a,dyed-resection-margins,dyed-resection-margins,0,0.6966,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+c2db61ed172da8b56fc9,a1fc46644164d9ccbb29,dyed-resection-margins,normal-cecum,2,0.4629,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+c2db61ed172da8b56fc9,5432c3ce8f053f2a81a1,dyed-resection-margins,polyps,4,0.3798,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+c2db61ed172da8b56fc9,8908af5782f3175e165a,dyed-resection-margins,ulcerative-colitis,4,0.4484,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+6ccb2ac7e17a1b44b264,efadaee5853a0df52d56,dyed-resection-margins,dyed-resection-margins,4,0.4697,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+0d5b2a611ed469cab352,530fa9a437ee8558daac,dyed-resection-margins,dyed-resection-margins,2,0.7756,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+e6de55df350b7c4cf0ac,9b16be197e2158b39875,dyed-resection-margins,normal-cecum,4,0.4989,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+b6cfc373beef8136321f,b3d644e6c4052fc2b941,dyed-resection-margins,polyps,4,0.7439,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+3d60db6601014f9222b5,0d62959df3a01561f403,dyed-resection-margins,polyps,4,0.6530,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+b0cdb936c79f47481888,609ff7386dc346c437f9,dyed-resection-margins,dyed-resection-margins,0,0.9920,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+1b55cdc18c530af8ce2f,7317e53d2cf5dd629958,dyed-resection-margins,normal-z-line,4,0.2857,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+1b55cdc18c530af8ce2f,a018c9b320ab400e1d13,dyed-resection-margins,normal-z-line,4,0.2974,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+bde3d57206f46edc4ff8,573255b38b67abc414b9,dyed-resection-margins,dyed-resection-margins,4,0.5722,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+ba191d1979f8a106c0fc,f48459bf02ec775f09bf,dyed-resection-margins,ulcerative-colitis,4,0.6090,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+e63aff90a96be0decd92,210274ea49840a158c92,dyed-resection-margins,normal-cecum,4,0.5590,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+b2bd8ed9ca452c327e69,bbdd0c349e6ee678adc8,dyed-resection-margins,dyed-resection-margins,0,0.9968,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+4b663807f7164b2bc06a,b3d644e6c4052fc2b941,dyed-resection-margins,polyps,4,0.6839,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+4b7a52ef8cf72957da4a,81bbe795de6ce750d200,dyed-resection-margins,polyps,4,0.5443,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+6888cd070c072974dff1,665730571ea472e988f0,dyed-resection-margins,normal-cecum,4,0.6587,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+6888cd070c072974dff1,15689d7d4bffe45acf55,dyed-resection-margins,normal-cecum,4,0.6482,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+f60f233cc19192504c24,444e088069dd9dd26e6e,dyed-resection-margins,ulcerative-colitis,4,0.5244,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+9737298d42961a203a05,bbfe18cb0061e5456d25,dyed-resection-margins,polyps,4,0.4684,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+fbe272e676ad7f156837,a25b4ac87073973e506d,dyed-resection-margins,dyed-resection-margins,4,0.5719,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+fbe272e676ad7f156837,aa3c8e9d6a7a51111fc8,dyed-resection-margins,normal-cecum,4,0.5463,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+5df6b7ee69bcf6436015,9797f24e35cd8b1a9867,dyed-resection-margins,ulcerative-colitis,4,0.4374,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+a25b4ac87073973e506d,118ea8cdb6fb55f74bd4,dyed-resection-margins,ulcerative-colitis,4,0.4780,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+08491a113295999b9fe8,247b62fac74c832c701f,dyed-resection-margins,ulcerative-colitis,4,0.3957,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+2d24abac272dd7c3979e,833ed5d57fafbfe192ee,esophagitis,esophagitis,0,0.9697,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+e356cdb2d57a3252cf5e,d207322855d74a615478,esophagitis,esophagitis,0,0.9996,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+6a418494188c140ec39b,b2ae58c1b2dc3b9ddd50,esophagitis,normal-z-line,4,0.6316,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+c0da03d4df7dccb9f797,5e93ffbe1aa4c8801ebf,esophagitis,esophagitis,0,0.9996,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+07170ed6fd01f404a746,c448870509313b841d86,esophagitis,esophagitis,4,0.7729,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+098cef8ba9ba5e16bea6,7271cf5039b75bc51f4d,esophagitis,normal-z-line,4,0.7048,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+939c28945177f4901a84,4ef67d14aa8b64586869,esophagitis,esophagitis,0,0.9905,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+3c54f299070e3a7a17e9,9204060e6ebbca3ca5ad,esophagitis,normal-z-line,4,0.7502,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+4122632f6a621c7f7b1c,bf13f249cceaa4c39bc6,esophagitis,normal-z-line,4,0.7552,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+7839c563df23086c24c5,46395ab53adce7a6142a,normal-cecum,ulcerative-colitis,4,0.6086,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+7fc6f197ef74283719f5,4c2a4c007dfa20364125,normal-cecum,normal-cecum,0,0.9943,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+36a81f292aa6a85e7381,63764c184b42f07c5e1f,normal-cecum,polyps,4,0.6797,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+a442c86336bc613ace7d,a33268ea5ab1412964ff,normal-cecum,normal-cecum,4,0.6377,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+5eff13ccdf1ea2593fdc,23a1717c747d8bcb9b20,normal-cecum,normal-cecum,4,0.7685,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+adcc12623a7f45bec151,defaa90b09f0f0d1b564,normal-cecum,normal-cecum,4,0.4579,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+adcc12623a7f45bec151,22b2d0b5d06376a199bc,normal-cecum,polyps,4,0.4461,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+8c2fec9fa72a8df8ecb7,72f1027fbabdeec1aa99,normal-cecum,normal-cecum,4,0.5146,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+8dc03450cda43c0d6184,35b9e6ecde26ce451dc5,normal-cecum,normal-cecum,4,0.5694,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+98f9c4f8826d7550fedc,e062025c0cc8bc8085b8,normal-cecum,normal-cecum,4,0.3271,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+665730571ea472e988f0,15689d7d4bffe45acf55,normal-cecum,normal-cecum,4,0.6699,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+036f4d1eb4cdb6c96268,9af9b3a933517737b522,normal-cecum,normal-cecum,4,0.6290,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+a1fc46644164d9ccbb29,5432c3ce8f053f2a81a1,normal-cecum,polyps,4,0.5124,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+a1fc46644164d9ccbb29,8908af5782f3175e165a,normal-cecum,ulcerative-colitis,4,0.5316,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+45d20557610503808435,3a4dc81a498c5390c365,normal-cecum,normal-cecum,0,0.9950,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+3d3e9027538bebdd130a,991d04ed4247af3a17a6,normal-cecum,normal-cecum,4,0.4285,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+4fc414d1d002c62aea90,3e0e023230eab0aa96c5,normal-cecum,normal-cecum,4,0.6659,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+6297ebf7901127aac516,f48fcf136a7b21dc6b53,normal-cecum,normal-cecum,4,0.6851,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+496f5ac3fcdc35101858,80eb39e1af502229dd59,normal-cecum,normal-cecum,4,0.6509,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+97265f26b0dbb5458d3f,9d3a8f16bd6f6ce9476d,normal-cecum,normal-cecum,4,0.3700,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+8f55f3f70b449f0820d2,7570a042c05525914348,normal-cecum,normal-cecum,4,0.4625,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+954036f70a9d40d4149d,737638bf7546557e65a5,normal-cecum,normal-cecum,4,0.5826,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+7570a042c05525914348,d7048aafcdc9f4358829,normal-cecum,ulcerative-colitis,4,0.6231,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+7714b759216ad270cf97,defaa90b09f0f0d1b564,normal-cecum,normal-cecum,4,0.6628,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+7497e62ad7e87f2fd416,11d2079e6fb84088a98e,normal-cecum,normal-cecum,2,0.5709,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+96a0210582e70e990997,cc9d92705d7d89d113c1,normal-cecum,ulcerative-colitis,4,0.5821,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+1e36127b98d6bee77f15,71070cfec2a734a5ebcc,normal-cecum,ulcerative-colitis,4,0.3871,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+188dc6d7bb2145a38787,9b969d3c80d4360a1080,normal-cecum,normal-cecum,4,0.5998,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+defaa90b09f0f0d1b564,a327352f00dbd7da1ead,normal-cecum,normal-cecum,4,0.5135,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+47f2182db2b787f6c806,f8afe53b4149d145e533,normal-cecum,normal-cecum,0,0.9944,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+e9f15900ef390acd8d5d,7a37df3da3a28a722a5a,normal-cecum,normal-cecum,4,0.5635,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+a11cfd8ad4b044ea0505,0bcb31c5695374902dc5,normal-cecum,ulcerative-colitis,4,0.6513,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+740890caaefcae91c878,e44ba0fb062c014233f2,normal-cecum,polyps,4,0.6833,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+8d905e32de4b92117c01,257188b694bbf23eee9f,normal-pylorus,normal-pylorus,2,0.9987,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+1a4ca6e63fcf9e50220c,a784912ade3410487f5b,normal-pylorus,normal-pylorus,4,0.5411,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+d9b7f6b94902d89a1e13,a1b3dab1e4b250cb4c73,normal-pylorus,polyps,4,0.7066,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+9e4d1f2706e21b34cd7a,646096e9b216625affb0,normal-pylorus,normal-pylorus,2,0.9231,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+0ad7393aa43ecd30383f,2fd0896cf2a6fde016a9,normal-pylorus,normal-pylorus,2,0.8339,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+a784912ade3410487f5b,c82ad1d722c2ac9f7b03,normal-pylorus,normal-z-line,4,0.5083,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+e877df735be84bb31dce,6d40c5b067afc6835f72,normal-z-line,normal-z-line,4,0.7470,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+cdefac70d35d93941784,bb0313a64c8ba426adf2,normal-z-line,normal-z-line,2,0.7393,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+1542b5abbf780fbe48ee,fa2cf58c5e45e3a3ab40,polyps,ulcerative-colitis,4,0.5494,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+1542b5abbf780fbe48ee,9797f24e35cd8b1a9867,polyps,ulcerative-colitis,4,0.5584,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+bbfe18cb0061e5456d25,4a606d74fe443e97ca09,polyps,polyps,4,0.5100,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+bbfe18cb0061e5456d25,da508989851602fe8cba,polyps,polyps,4,0.4906,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+bbfe18cb0061e5456d25,6cddb6d74d0935ae92f3,polyps,ulcerative-colitis,4,0.5245,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+fcd05fe0d7d0853ca8d8,b89467e9a8b4a12ca5e1,polyps,polyps,2,0.7818,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+a8ee976d3273b6a66bce,bac5c6296cb98c8e072e,polyps,polyps,4,0.7768,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+a3ca8c920010023d436a,916d640e99111ad71d74,polyps,polyps,4,0.7091,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+0e95b56be1a332ebc1f6,dc50decd701b8eaaff26,polyps,polyps,0,0.9953,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+ed578d580cb6d8e66665,ffc27ec2d8b185c02666,polyps,ulcerative-colitis,4,0.6435,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+87265b8d57c2e7fd7071,e6f30c68fd5b3f9d6afd,polyps,ulcerative-colitis,4,0.7163,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+ee8f73564a8840453036,e127c5ecb83679cf21d1,polyps,polyps,4,0.5998,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+a13d7c3afb3798f5dea4,99dbe50c89fcb13dbcf5,polyps,polyps,4,0.7397,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+c593ead4e68b1e032452,822e4b0690a1a07bc8ab,polyps,polyps,0,0.9953,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+5435122c6d38e9c803d9,b3931b033d9e397b15ea,polyps,polyps,4,0.5792,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+e05f006189500c2feec8,a71c0f69325b774aadfd,polyps,ulcerative-colitis,4,0.6896,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+b587a90aa9d645c4fee4,e0b79d008fed455d55a5,polyps,ulcerative-colitis,4,0.5475,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+5bf0e7add443445a43e1,730d53ff02d7a6adf9ad,polyps,ulcerative-colitis,4,0.5245,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+07d38c255d6b5b4026d1,4847900821762f8e1746,polyps,ulcerative-colitis,4,0.5545,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+98512f9ad2d5a9f0c282,f2398625483d8a9d0656,polyps,polyps,0,0.9943,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+97434b5fbf343554f32a,118ea8cdb6fb55f74bd4,polyps,ulcerative-colitis,4,0.6156,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+97434b5fbf343554f32a,3ba2bd94d21ca94d6c09,polyps,ulcerative-colitis,4,0.5459,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+da508989851602fe8cba,6cddb6d74d0935ae92f3,polyps,ulcerative-colitis,4,0.5092,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+da508989851602fe8cba,cfc2075f55ace5b62e4a,polyps,ulcerative-colitis,4,0.5031,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+da508989851602fe8cba,d4f8ab7d04f3859459ae,polyps,ulcerative-colitis,4,0.4703,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+da508989851602fe8cba,d16152e266747089535f,polyps,ulcerative-colitis,2,0.4246,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+e1b6672dc42023be4e6d,88576f40e18b914178de,ulcerative-colitis,ulcerative-colitis,4,0.5633,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+23fb794eabca1f8571f3,aea6b81b31ac7294a2ce,ulcerative-colitis,ulcerative-colitis,4,0.6259,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+8908af5782f3175e165a,a71c0f69325b774aadfd,ulcerative-colitis,ulcerative-colitis,4,0.5541,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+a772f462c9a465d7343e,5878a1a175cf49c588d3,ulcerative-colitis,ulcerative-colitis,2,0.6707,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+c0a733c2cb33b2898117,d16152e266747089535f,ulcerative-colitis,ulcerative-colitis,4,0.4909,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+c42c2091735e7aa3ba09,a5e42a0b5dded16ce2d2,ulcerative-colitis,ulcerative-colitis,4,0.5118,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+e0b79d008fed455d55a5,0a1a260f987d6644786f,ulcerative-colitis,ulcerative-colitis,4,0.5614,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+8d242d6272ba564b9eee,9772f878f67fde019e72,ulcerative-colitis,ulcerative-colitis,4,0.5475,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+5e5c6c93aacedc4a3944,070c7a8b2d456b7e731b,ulcerative-colitis,ulcerative-colitis,4,0.5425,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+ad44ecc070876718edd5,c6147a5354662c699ae6,ulcerative-colitis,ulcerative-colitis,4,0.8133,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+3c5c6bb7b0add38a048e,95dd1d840a84d1b73f57,ulcerative-colitis,ulcerative-colitis,4,0.5314,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+404c85ea8825ec5b8ae0,0b99a433309f248b98e8,ulcerative-colitis,ulcerative-colitis,4,0.4562,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+ea7d62a3af0dd72eccbd,facafd3d5d419afcd9d6,ulcerative-colitis,ulcerative-colitis,2,0.4924,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+cfc2075f55ace5b62e4a,d16152e266747089535f,ulcerative-colitis,ulcerative-colitis,4,0.5393,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+d4f8ab7d04f3859459ae,d16152e266747089535f,ulcerative-colitis,ulcerative-colitis,4,0.4930,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+9a6237f186b99222f850,2f48624df6f2337d409e,ulcerative-colitis,ulcerative-colitis,4,0.6025,different,Visual review 2026-11-03: distinct visible region/image; pHash screen false match
+1b8512782d92d6f6ca7e,730d53ff02d7a6adf9ad,ulcerative-colitis,ulcerative-colitis,4,0.6954,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+ad97c7c789268eb0c404,d0d91ea46452366450d1,ulcerative-colitis,ulcerative-colitis,4,0.5988,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+2496924b96952a44e725,5039ce817c2d3c1d2b03,ulcerative-colitis,ulcerative-colitis,2,0.6284,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+b4c8552318b9a9a07f7e,824eb93871067787466e,ulcerative-colitis,ulcerative-colitis,2,0.6334,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+b4c8552318b9a9a07f7e,bdab5c3fcc75688c516a,ulcerative-colitis,ulcerative-colitis,4,0.5733,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+824eb93871067787466e,bdab5c3fcc75688c516a,ulcerative-colitis,ulcerative-colitis,2,0.5924,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
+e366c131d77cd62f44ae,561e3b3eabde05cd8237,ulcerative-colitis,ulcerative-colitis,2,0.6422,same,Visual review 2026-11-03: repeated/near-repeated region or frame; group conservatively
