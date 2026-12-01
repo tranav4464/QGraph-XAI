@@ -28,7 +28,7 @@ RESULT_MANIFEST.sha256      SHA-256 manifest of tracked Git content
 Run these commands from the repository root:
 
 ```text
-python -m artifact.tools.verify_results
+python -m artifact.tools.verify_recorded_results
 python -m unittest discover -s artifact/tests -p "test_*.py"
 ```
 
@@ -45,7 +45,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.lock.txt
 ```
 
-Configure local dataset paths before running `phase_3_data_pipeline.py`, `train_phase4.py` or `evaluate_locked_test.py`. The split manifests and integrity records are under `artifact/data/phase3/`; the locked-test records are under `artifact/runs/locked_test_v1/`.
+Configure local dataset paths before running `build_data_split.py`, `train_phase4.py` or `evaluate_locked_test.py`. The split manifests and integrity records are under `artifact/data/phase3/`; the locked-test records are under `artifact/runs/locked_test_v1/`.
 
 The trained checkpoints are not included. Therefore, the repository supports an audit of the included predictions and metrics, while exact fresh inference or full retraining requires locally available checkpoints and the Kvasir v2 archive. See [`docs/REPRODUCTION_GUIDE.md`](docs/REPRODUCTION_GUIDE.md) and [`docs/DATA_AND_CHECKPOINTS.md`](docs/DATA_AND_CHECKPOINTS.md).
 
@@ -68,7 +68,7 @@ The figure-generation scripts and included figure assets are retained for audita
 `RESULT_MANIFEST.sha256` records SHA-256 digests for tracked Git content, excluding the manifest itself. After staging an intended release change, regenerate it with:
 
 ```text
-python -m artifact.tools.make_manifest
+python -m artifact.tools.generate_integrity_manifest
 ```
 
 Citation metadata are available in [`CITATION.cff`](CITATION.cff). The repository is currently a private research release candidate and has no public DOI or selected software license. The authors should choose the release license and access policy before public distribution.

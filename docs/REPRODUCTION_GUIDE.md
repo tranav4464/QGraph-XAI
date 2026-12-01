@@ -7,7 +7,7 @@ This guide separates the quick audit of the recorded study from a complete retra
 From the repository root:
 
 ```text
-python -m artifact.tools.verify_results
+python -m artifact.tools.verify_recorded_results
 python -m unittest discover -s artifact/tests -p "test_*.py"
 ```
 
@@ -31,7 +31,7 @@ Download Kvasir v2 from the official Simula Research Laboratory distribution. Th
 Run the split verifier before training:
 
 ```text
-python phase_3_verify_split.py --help
+python verify_data_split.py --help
 ```
 
 The locked manifests, duplicate audit, class counts and split hashes are under `artifact/data/phase3/`. The public archive does not provide patient or examination identifiers; therefore, duplicate-group control must not be described as patient-level independence.

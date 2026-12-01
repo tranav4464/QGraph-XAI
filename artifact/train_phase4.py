@@ -20,7 +20,7 @@ import torch
 import torchvision
 from torch.utils.data import DataLoader, Subset
 
-from phase_3_verify_split import verify
+from verify_data_split import verify
 from qgraph_xai.data import KvasirZipDataset
 from qgraph_xai.metrics import classification_metrics
 from qgraph_xai.models import ARMS, QGraphModel

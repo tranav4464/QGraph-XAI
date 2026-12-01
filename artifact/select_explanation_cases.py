@@ -14,8 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
-from phase_3_data_pipeline import CLASSES
-from phase_3_verify_split import verify
+from build_data_split import CLASSES
+from verify_data_split import verify
 
 
 def sha256(path: Path) -> str:

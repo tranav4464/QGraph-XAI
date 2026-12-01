@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from phase_3_data_pipeline import CLASSES
+from build_data_split import CLASSES
 from qgraph_xai.metrics import classification_metrics
 
 

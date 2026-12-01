@@ -12,8 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-from phase_3_data_pipeline import read_csv
-from phase_3_verify_split import verify
+from build_data_split import read_csv
+from verify_data_split import verify
 from qgraph_xai.data import CLASS_TO_INDEX
 from qgraph_xai.evaluation import macro_f1_from_labels, paired_group_bootstrap
 from run_experiment_matrix import ARMS, SEEDS, candidate_lrs_for_arm, run_dir
@@ -162,7 +162,7 @@ def main() -> None:
         "primary_precision_status": "exploratory" if interval_width > 0.04 else "adequate_planning_precision",
         "test_evaluation_rule": "One time for all frozen arms, ensemble three seed probabilities per arm; no test-based re-selection",
     }
-    out = Path("pretest_freeze.json")
+    out = Path("pretest_evaluation_freeze.json")
     if out.exists():
         raise FileExistsError(f"Pretest freeze already exists: {out}")
     out.write_text(json.dumps(freeze, indent=2), encoding="utf-8")

@@ -21,8 +21,8 @@ def main() -> None:
             "import json, sys, hashlib\n"
             "import numpy as np, pandas as pd, torch, torchvision\n"
             "from IPython.display import display, Image\n"
-            "from phase_3_verify_split import verify\n"
-            "from phase_3_data_pipeline import read_csv, CLASSES\n"
+            "from verify_data_split import verify\n"
+            "from build_data_split import read_csv, CLASSES\n"
             "from qgraph_xai.data import KvasirZipDataset\n"
             "from qgraph_xai.models import QGraphModel, grid_adjacency\n"
             "ROOT = Path.cwd()\n"
@@ -88,7 +88,7 @@ def main() -> None:
             "    status.append({'arm':arm,'completed_runs':completed,'planned_runs':planned,'planned_learning_rates':'one common rate pending' if common_pending else rates})\n"
             "assert sum(row['planned_runs'] for row in status) == 51, 'Run schedule differs from the committed 51-run amendment'\n"
             "display(pd.DataFrame(status))\n"
-            "print('Pretest freeze:', (ROOT / 'pretest_freeze.json').exists())\n"
+            "print('Pretest freeze:', (ROOT / 'pretest_evaluation_freeze.json').exists())\n"
             "print('Locked-test metrics:', (ROOT / 'runs/locked_test_v1/metrics.json').exists())"
         ),
         nbf.v4.new_markdown_cell(
@@ -139,7 +139,7 @@ def main() -> None:
             "it does not rerun inference or select a model from test scores."
         ),
         nbf.v4.new_code_cell(
-            "freeze_path = ROOT / 'pretest_freeze.json'\n"
+            "freeze_path = ROOT / 'pretest_evaluation_freeze.json'\n"
             "metrics_path = ROOT / 'runs/locked_test_v1/metrics.json'\n"
             "if freeze_path.exists() and metrics_path.exists():\n"
             "    from evaluate_locked_test import preflight\n"
@@ -200,7 +200,7 @@ def main() -> None:
         "kernelspec": {"display_name": "QGraph-XAI (venv)", "language": "python", "name": "qgraph-xai"},
         "language_info": {"name": "python", "version": "3.10"},
     })
-    output = Path("notebooks/reproducible_experiments.ipynb")
+    output = Path("notebooks/qgraph_xai_reproducibility.ipynb")
     nbf.write(notebook, output)
     print(f"Wrote {output} with {len(cells)} output-free cells")
 

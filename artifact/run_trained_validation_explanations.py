@@ -18,7 +18,7 @@ os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 import numpy as np
 import torch
 
-from phase_3_verify_split import verify
+from verify_data_split import verify
 from qgraph_xai.data import KvasirZipDataset, image_transform
 from qgraph_xai.explain import final_logit_grad_cam
 from qgraph_xai.explanation_checks import deletion_check, rank_stability, region_means, stable_rank
@@ -71,7 +71,7 @@ def main() -> None:
     parser.add_argument("--all-cases", action="store_true", help="Use all deterministic per-class cases, not only the 3-case budget pilot")
     parser.add_argument("--audit-only", action="store_true", help="Verify real validation IDs, B8 run and reference set without loading image pixels")
     args = parser.parse_args()
-    if Path("pretest_freeze.json").exists():
+    if Path("pretest_evaluation_freeze.json").exists():
         raise RuntimeError("Trained validation explanation development is closed after pretest freeze")
     if not 1 <= args.reference_count <= 10 or not 1 <= args.paths_per_reference <= 20:
         parser.error("Reference count must be 1..10 and paths per reference 1..20")

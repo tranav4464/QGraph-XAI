@@ -10,7 +10,7 @@ The assigned abstract's "region-adjacency graph" is operationalized as a **49-no
 
 [The model source](qgraph_xai/models.py) projects EfficientNetB3's 1,536-channel and ResNet50's 2,048-channel final maps to 64 channels each, concatenates and fuses them, then flattens 7×7 positions in row-major order. The 49×49 adjacency includes 49 self-loops and 168 directed off-diagonal neighbour entries. Symmetric degree normalization is `D^-1/2 A D^-1/2`. Two width-64 residual GCN blocks apply normalized aggregation, shared linear maps, ReLU, LayerNorm, dropout, and graph mean pooling.
 
-[The graph inspection figure](figures/graph_construction.png) and its [PDF](figures/graph_construction.pdf) are generated from the implemented adjacency by [the figure script](figures/make_method_figures.py), not a separately drawn idealization. They show the 7×7 lattice and the 49×49 normalized matrix.
+[The graph inspection figure](figures/graph_construction.png) and its [PDF](figures/graph_construction.pdf) are generated from the implemented adjacency by [the figure script](figures/generate_method_figures.py), not a separately drawn idealization. They show the 7×7 lattice and the 49×49 normalized matrix.
 
 [The train-only real-image check](runs/phase4_real_train_check_batch4.json) passed B6 at physical batch 4 in both frozen-backbone Stage A and partially unfrozen Stage B. Both CNN feature maps were 7×7, both received finite nonzero final-loss gradients, and the output had eight logits per image. The recorded Stage B one-batch forward/backward time was 0.1118 s and peak CUDA allocation ~1.26 GB; this is a feasibility sample, not an epoch forecast.
 

@@ -20,7 +20,7 @@ import numpy as np
 import torch
 
 from evaluate_locked_test import OUT as TEST_OUT, preflight, read_rows
-from phase_3_data_pipeline import CLASSES
+from build_data_split import CLASSES
 from qgraph_xai.data import KvasirZipDataset, image_transform
 from qgraph_xai.explain import final_logit_grad_cam
 from qgraph_xai.explanation_checks import deletion_check, rank_stability, region_means, stable_rank

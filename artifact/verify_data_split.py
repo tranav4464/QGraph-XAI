@@ -5,7 +5,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from phase_3_data_pipeline import CLASSES, read_csv, sha256_file
+from build_data_split import CLASSES, read_csv, sha256_file
 
 
 def verify(output: Path, lock: bool) -> None:

@@ -13,8 +13,8 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from phase_3_data_pipeline import CLASSES, sha256_file
-from phase_3_verify_split import verify
+from build_data_split import CLASSES, sha256_file
+from verify_data_split import verify
 from qgraph_xai.data import CLASS_TO_INDEX, KvasirZipDataset
 from qgraph_xai.evaluation import paired_group_bootstrap
 from qgraph_xai.metrics import classification_metrics
@@ -23,7 +23,7 @@ from qgraph_xai.robustness import EDIT_NAMES
 from train_phase4 import evaluate, save_predictions
 
 
-FREEZE = Path("pretest_freeze.json")
+FREEZE = Path("pretest_evaluation_freeze.json")
 OUT = Path("runs/locked_test_v1")
 REQUIRED = {"B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "A1", "A2", "A3"}
 

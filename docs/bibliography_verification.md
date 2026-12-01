@@ -1,8 +1,8 @@
 # Bibliography verification log
 
-**Status:** Working manuscript bibliography, first core checked 3 November 2026 and expanded 24 November 2026. [The BibTeX file](references.bib) currently contains 51 cited references. The cross-study statistics in Table 6 are contextual and retain each paper's protocol qualifications.
+**Status:** Working manuscript bibliography, first core checked 3 November 2026 and expanded 24 November 2026. [The BibTeX file](manuscript_references.bib) currently contains 51 cited references. The cross-study statistics in Table 6 are contextual and retain each paper's protocol qualifications.
 
-**Manuscript key-integrity audit:** The current `qgraph_xai_manuscript_draft.md` citations must resolve in `references.bib` with no missing keys. This checks key consistency only, not citation-to-claim support, complete author metadata, or final bibliography completeness.
+**Manuscript key-integrity audit:** The current `qgraph_xai_manuscript_draft.md` citations must resolve in `manuscript_references.bib` with no missing keys. This checks key consistency only, not citation-to-claim support, complete author metadata, or final bibliography completeness.
 
 | BibTeX key | Primary source checked | Fact verified for the manuscript |
 |---|---|---|

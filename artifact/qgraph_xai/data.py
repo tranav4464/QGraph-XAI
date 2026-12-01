@@ -16,8 +16,8 @@ from torch.utils.data import Dataset
 from torchvision import transforms as T
 from torchvision.transforms import InterpolationMode
 
-from phase_3_data_pipeline import CLASSES, read_csv
-from phase_3_verify_split import verify
+from build_data_split import CLASSES, read_csv
+from verify_data_split import verify
 from qgraph_xai.robustness import edit_real_image
 
 

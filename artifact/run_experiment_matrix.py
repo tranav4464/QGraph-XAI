@@ -12,7 +12,7 @@ from pathlib import Path
 
 import psutil
 
-from phase_3_verify_split import verify
+from verify_data_split import verify
 
 
 ARMS = ("B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "A1", "A2", "A3", "A5")

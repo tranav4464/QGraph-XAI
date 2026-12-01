@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from evaluate_locked_test import OUT as TEST_OUT, read_rows
-from phase_3_data_pipeline import CLASSES
+from build_data_split import CLASSES
 from qgraph_xai.explanation_checks import rank_stability
 from run_frozen_test_explanations import OUT, csv_rows, digest, preflight_explanations
 

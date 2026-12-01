@@ -10,7 +10,7 @@ from nbclient import NotebookClient
 
 
 def main() -> None:
-    source = Path("notebooks/reproducible_experiments.ipynb")
+    source = Path("notebooks/qgraph_xai_reproducibility.ipynb")
     notebook = nbformat.read(source, as_version=4)
     nbformat.validate(notebook)
     if any(cell.get("outputs") for cell in notebook.cells if cell.cell_type == "code"):

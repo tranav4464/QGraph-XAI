@@ -6,15 +6,15 @@ Author and project records retained outside the manuscript PDF.
 
 | Claim or procedure | Authoritative artifact | Status |
 |---|---|---|
-| Archive, quarantine, locked duplicate groups | [Phase 3 report](reports/dataset_integrity.md), `data/phase3/split_lock.json`, [split verifier](phase_3_verify_split.py) | Verified |
+| Archive, quarantine, locked duplicate groups | [Phase 3 report](reports/dataset_integrity.md), `data/phase3/split_lock.json`, [split verifier](verify_data_split.py) | Verified |
 | Real-image shape/gradient/resource mechanics | [Phase 4 report](reports/baseline_experiments.md), `runs/phase4_real_train_check_batch4.json`, [Phase 6 report](reports/quantum_circuit.md) | Verified mechanics only |
-| Validation-only arm selection and frozen scope | `pretest_freeze.json`, [validation-freeze script](freeze_validation_selection.py), Phase 4–7 reports | Completed before test access; selection evidence is preserved with configuration and source hashes. |
-| Architecture, graph, circuit and results figures | [figure/source builder](build_model_showcase_notebook.py), [method-figure script](figures/make_method_figures.py) | Source code and frozen artifacts identified; regeneration status recorded in the Phase 11 figure audit |
-| Reproducible notebook regeneration and development execution | [Notebook builder](build_reproducible_notebook.py), [execution verifier](verify_notebook_execution.py), `runs/notebook_execution_check.json` | The companion executes its selected reproducibility checks using real training-split images. Final manuscript tables are sourced from frozen JSON rather than regenerated during narrative writing. |
-| Arm-level validation selection and primary comparator | [freeze script](freeze_validation_selection.py), `pretest_freeze.json` | Verified; B2 primary comparator |
+| Validation-only arm selection and frozen scope | `pretest_evaluation_freeze.json`, [validation-freeze script](freeze_validation_selection.py), Phase 4–7 reports | Completed before test access; selection evidence is preserved with configuration and source hashes. |
+| Architecture, graph, circuit and results figures | [figure/source builder](build_model_showcase_notebook.py), [method-figure script](figures/generate_method_figures.py) | Source code and frozen artifacts identified; regeneration status recorded in the Phase 11 figure audit |
+| Reproducible notebook regeneration and development execution | [Notebook builder](build_reproducibility_notebook.py), [execution verifier](verify_notebook_execution.py), `runs/notebook_execution_check.json` | The companion executes its selected reproducibility checks using real training-split images. Final manuscript tables are sourced from frozen JSON rather than regenerated during narrative writing. |
+| Arm-level validation selection and primary comparator | [freeze script](freeze_validation_selection.py), `pretest_evaluation_freeze.json` | Verified; B2 primary comparator |
 | One-time test metrics, paired interval and robustness | [locked evaluator](evaluate_locked_test.py), `runs/locked_test_v1/metrics.json` | Verified |
 | Final Grad-CAM and SHAP interpretation | [explanation code](qgraph_xai/explain.py), `runs/locked_test_v1/explanations/report.json`, independent audit | Verified integrity; observed stability results bound interpretation |
-| References | [BibTeX](references.bib), [source verification log](bibliography_verification.md) | Core citations checked; final audit pending |
+| References | [BibTeX](manuscript_references.bib), [source verification log](bibliography_verification.md) | Core citations checked; final audit pending |
 
 The supplementary reproducibility package should include the locked manifests/hashes, exact configurations, run logs and run records, per-image predictions, figure-generation code, environment lock, real-image implementation checks, the executable companion notebook, and instructions for regenerating computationally intensive steps. Release locations and any checkpoint-distribution terms must be finalized truthfully before submission.
 
@@ -23,12 +23,12 @@ The supplementary reproducibility package should include the locked manifests/ha
 | Item | Required evidence | Current local artifact | Submission action |
 |---|---|---|---|
 | Dataset provenance | Official source, archive hash, license/terms | `phase_3_dataset_data_integrity_report.md`, `data/phase3/split_lock.json` | Recheck terms and cite official page. |
-| Split integrity | Train/validation/test manifests, duplicate-group decision, hashes | `data/phase3/*_manifest.csv`, `phase_3_verify_split.py` | Deposit or provide controlled access consistent with the license. |
+| Split integrity | Train/validation/test manifests, duplicate-group decision, hashes | `data/phase3/*_manifest.csv`, `verify_data_split.py` | Deposit or provide controlled access consistent with the license. |
 | Model specification | Source code, arm definitions, parameter/circuit description | `qgraph_xai/models.py`, Phase 5–7 reports | Tag a release only after final authorship/licensing review. |
-| Training selection | Validation outputs, selection rule, freeze manifest | `pretest_freeze.json`, freeze/evaluation scripts | Include the no-post-test-selection statement in supplement. |
+| Training selection | Validation outputs, selection rule, freeze manifest | `pretest_evaluation_freeze.json`, freeze/evaluation scripts | Include the no-post-test-selection statement in supplement. |
 | Test outputs | Per-arm predictions, metrics, paired contrasts | `runs/locked_test_v1/metrics.json` | Preserve immutable checksums and release policy. |
 | Explanation audit | Case rule, background set, generated reports, audit results | `explanation_protocol.json`, `runs/locked_test_v1/explanations/` | Document the interpretation limits beside figures. |
-| Figures and tables | Regeneration source and input artifacts | `figures/make_method_figures.py`, locked JSON | Regenerate after final caption/style pass. |
+| Figures and tables | Regeneration source and input artifacts | `figures/generate_method_figures.py`, locked JSON | Regenerate after final caption/style pass. |
 | Environment | Pinned dependencies and execution instructions | `requirements.lock.txt`, reproducibility notebook | Test in a clean environment before deposit. |
 | Reporting transparency | Claim-to-artifact table and limitations | This manuscript and Phase 11 handoffs | Re-audit after journal formatting. |
 
@@ -36,7 +36,7 @@ The supplementary reproducibility package should include the locked manifests/ha
 
 ### S1. Artifact-bound execution order
 
-The completed study is reproducible only when the data, selection and evaluation artifacts are consumed in the recorded order. First, the archive and split manifests are checked against the Phase 3 lock, including the quarantined conflicting-label records and duplicate-group assignments. Second, the loader and model-interface checks are run on identified real training images. Third, each arm is trained under its recorded seed and two-stage schedule, and its validation outputs are retained. Fourth, the validation audit applies the prespecified checkpoint and learning-rate rule and writes `pretest_freeze.json`. Only after that file is fixed is the locked test manifest evaluated. Finally, figures, tables, bootstrap contrasts and explanation panels are derived from the immutable prediction and audit artifacts.
+The completed study is reproducible only when the data, selection and evaluation artifacts are consumed in the recorded order. First, the archive and split manifests are checked against the Phase 3 lock, including the quarantined conflicting-label records and duplicate-group assignments. Second, the loader and model-interface checks are run on identified real training images. Third, each arm is trained under its recorded seed and two-stage schedule, and its validation outputs are retained. Fourth, the validation audit applies the prespecified checkpoint and learning-rate rule and writes `pretest_evaluation_freeze.json`. Only after that file is fixed is the locked test manifest evaluated. Finally, figures, tables, bootstrap contrasts and explanation panels are derived from the immutable prediction and audit artifacts.
 
 This order matters because a result can be numerically reproducible while still being scientifically invalid if the test set influenced model selection. The companion notebook therefore reads the frozen metrics and explanation reports rather than silently retraining or recomputing a new selection. A future improvement cycle must create a new development/test lock and must not overwrite the current `runs/locked_test_v1` directory. The current result package is a record of one completed benchmark, not a mutable leaderboard.
 

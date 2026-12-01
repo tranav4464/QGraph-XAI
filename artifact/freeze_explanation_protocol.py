@@ -54,7 +54,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if Path("pretest_freeze.json").exists():
+    if Path("pretest_evaluation_freeze.json").exists():
         raise RuntimeError("Explanation protocol must be frozen before the pretest freeze")
     checked = inspect_report(args.report)
     report = checked["report"]
