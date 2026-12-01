@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 run = ROOT / 'runs' / 'locked_test_v1'
 record = json.loads((run / 'metrics.json').read_text(encoding='utf-8'))
 manifest = list(csv.DictReader((ROOT / 'data' / 'phase3' / 'test_manifest.csv').open(encoding='utf-8', newline='')))

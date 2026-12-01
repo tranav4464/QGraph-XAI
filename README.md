@@ -18,13 +18,14 @@ Research implementation for eight-class gastrointestinal endoscopic image classi
 - `runs/phase4/` and `runs/phase7/`: per-run configuration, training history, selection record and validation predictions for available runs.
 - `manuscript/`: LaTeX manuscript and its figure assets; `references.bib` is in the repository root.
 - `CITATION.cff`: citation metadata for the research software.
+- `tools/`: result verification, audit, notebook and manifest utilities. Run these as modules from the repository root (for example, `python -m tools.analyze_validation_errors --help`).
 
 ## Verify the reported results
 
 Python 3 is sufficient for this check; no packages, images, GPU, or trained models are required:
 
 ```sh
-python verify_results.py
+python -m tools.verify_results
 ```
 
 The script checks every frozen ensemble prediction against the test manifest and verifies its probabilities, predicted class, confusion matrix, accuracy and macro-F1 against `metrics.json` for all 12 reported arms. This checks the consistency of the stored results; it does not rerun model inference, the bootstrap, robustness analysis, or explanation checks.
