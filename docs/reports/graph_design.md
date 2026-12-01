@@ -12,7 +12,7 @@ The assigned abstract's "region-adjacency graph" is operationalized as a **49-no
 
 [The graph inspection figure](figures/graph_construction.png) and its [PDF](figures/graph_construction.pdf) are generated from the implemented adjacency by [the figure script](figures/generate_method_figures.py), not a separately drawn idealization. They show the 7×7 lattice and the 49×49 normalized matrix.
 
-[The train-only real-image check](runs/phase4_real_train_check_batch4.json) passed B6 at physical batch 4 in both frozen-backbone Stage A and partially unfrozen Stage B. Both CNN feature maps were 7×7, both received finite nonzero final-loss gradients, and the output had eight logits per image. The recorded Stage B one-batch forward/backward time was 0.1118 s and peak CUDA allocation ~1.26 GB; this is a feasibility sample, not an epoch forecast.
+[The train-only real-image check](results/raw/phase4_real_train_check_batch4.json) passed B6 at physical batch 4 in both frozen-backbone Stage A and partially unfrozen Stage B. Both CNN feature maps were 7×7, both received finite nonzero final-loss gradients, and the output had eight logits per image. The recorded Stage B one-batch forward/backward time was 0.1118 s and peak CUDA allocation ~1.26 GB; this is a feasibility sample, not an epoch forecast.
 
 [The A1 identity-edge check](runs/phase56_ablation_real_train_check.json) also passed both stages on real training images at batch 4, including final-loss gradients to both maps and the circuit. It verifies that the edge ablation is executable; its contribution remains unknown until trained comparisons.
 

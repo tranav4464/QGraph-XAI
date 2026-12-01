@@ -10,13 +10,18 @@ The repository is organised for reviewer inspection: a fast recorded-result audi
 artifact/
 ├── qgraph_xai/             Model, data, metrics and explanation modules
 ├── data/phase3/            Split manifests and duplicate-group audit
-├── runs/                   Recorded training, validation and locked-test outputs
+├── results/
+│   ├── raw/                Saved predictions and training records
+│   ├── derived/            Frozen metrics and selection records
+│   └── audits/             Explanation and integrity audits
 ├── figures/                Figure-generation utilities
 ├── notebooks/              Reproducibility companion notebook
 ├── tests/                  Lightweight integrity tests
 ├── tools/                  Verification and audit utilities
 └── requirements.lock.txt   Recorded Python dependencies
 docs/                       Reproduction, results and data notes
+literature/                 Manuscript bibliography and citation record
+\.github/workflows/         Continuous recorded-result verification
 manuscript/                 LaTeX source and manuscript figure assets
 ARTIFACT_ID.txt             Release-candidate identity
 CITATION.cff                Citation metadata
@@ -34,6 +39,8 @@ python -m unittest discover -s artifact/tests -p "test_*.py"
 
 The verifier reconstructs the saved prediction, confusion-matrix, accuracy and macro-F1 records for all 12 model arms. The tests additionally check split counts, split disjointness, locked metric ranges and the presence of the integrity manifest. These commands audit recorded outputs; they do not claim a fresh neural-network inference run.
 
+The same audit runs automatically in GitHub Actions. Release and CI details are documented in [`docs/CI_AND_RELEASES.md`](docs/CI_AND_RELEASES.md).
+
 ## Data and environment
 
 Kvasir v2 must be obtained separately from the [Simula Research Laboratory dataset page](https://datasets.simula.no/kvasir/). The original images are not redistributed here. Install the recorded dependencies in a Python 3.10 environment:
@@ -45,7 +52,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.lock.txt
 ```
 
-Configure local dataset paths before running `build_data_split.py`, `train_phase4.py` or `evaluate_locked_test.py`. The split manifests and integrity records are under `artifact/data/phase3/`; the locked-test records are under `artifact/runs/locked_test_v1/`.
+Configure local dataset paths before running `build_data_split.py`, `train_phase4.py` or `evaluate_locked_test.py`. The split manifests and integrity records are under `artifact/data/phase3/`; the locked-test records are under `artifact/results/raw/locked_test_v1/`.
 
 The trained checkpoints are not included. Therefore, the repository supports an audit of the included predictions and metrics, while exact fresh inference or full retraining requires locally available checkpoints and the Kvasir v2 archive. See [`docs/REPRODUCTION_GUIDE.md`](docs/REPRODUCTION_GUIDE.md) and [`docs/DATA_AND_CHECKPOINTS.md`](docs/DATA_AND_CHECKPOINTS.md).
 

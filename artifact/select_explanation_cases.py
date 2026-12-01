@@ -111,7 +111,7 @@ def main() -> None:
             parser.error("Test input/output paths are fixed by the frozen protocol")
         from evaluate_locked_test import OUT, preflight
         freeze, freeze_sha = preflight()
-        metrics_path = OUT / "metrics.json"
+        metrics_path = Path("results/derived/locked_test_v1_metrics.json")
         if not metrics_path.exists():
             raise FileNotFoundError("Completed frozen test metrics required before explanation case selection")
         metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
@@ -120,7 +120,7 @@ def main() -> None:
         prediction_path = OUT / "B8_ensemble_predictions.csv"
         if sha256(prediction_path) != metrics["arm_metrics"]["B8"]["ensemble_prediction_sha256"]:
             raise ValueError("B8 ensemble predictions changed after the locked evaluation")
-        output_path = OUT / "explanation_case_selection.json"
+        output_path = Path("results/derived/locked_test_v1_explanation_case_selection.json")
         if output_path.exists():
             raise FileExistsError("Explanation cases already selected for this locked evaluation")
     verify(Path("data/phase3"), lock=False)

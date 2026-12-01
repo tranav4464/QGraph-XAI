@@ -42,7 +42,7 @@ def main() -> None:
         ),
         nbf.v4.new_markdown_cell("## Shortcut audit after the actual model input crop\n\nThe fixed green-pixel screen is an overlay *proxy*. Green tissue can trigger it, and prevalence alone does not prove classifier reliance."),
         nbf.v4.new_code_cell(
-            "audit_path = ROOT / 'runs/phase4_model_input_green_audit.json'\n"
+            "audit_path = ROOT / 'results/raw/phase4_model_input_green_audit.json'\n"
             "if audit_path.exists():\n"
             "    audit = json.loads(audit_path.read_text(encoding='utf-8'))\n"
             "    green = pd.DataFrame({split: {name: entry['fraction'] for name, entry in counts.items()} for split, counts in audit['splits'].items()}).reindex(CLASSES)\n"
@@ -83,13 +83,13 @@ def main() -> None:
             "for arm in ARMS:\n"
             "    rates = candidate_lrs_for_arm(arm)\n"
             "    completed = sum((run_dir(arm,seed,lr) / 'complete.json').exists() for seed in SEEDS for lr in rates)\n"
-            "    common_pending = arm in {'B6','B7','B8','A1','A2','A3','A5'} and not (ROOT / 'runs/phase7_common_lr_selection.json').exists()\n"
+            "    common_pending = arm in {'B6','B7','B8','A1','A2','A3','A5'} and not (ROOT / 'results/raw/phase7_common_lr_selection.json').exists()\n"
             "    planned = len(SEEDS) if common_pending else len(SEEDS)*len(rates)\n"
             "    status.append({'arm':arm,'completed_runs':completed,'planned_runs':planned,'planned_learning_rates':'one common rate pending' if common_pending else rates})\n"
             "assert sum(row['planned_runs'] for row in status) == 51, 'Run schedule differs from the committed 51-run amendment'\n"
             "display(pd.DataFrame(status))\n"
             "print('Pretest freeze:', (ROOT / 'pretest_evaluation_freeze.json').exists())\n"
-            "print('Locked-test metrics:', (ROOT / 'runs/locked_test_v1/metrics.json').exists())"
+            "print('Locked-test metrics:', (ROOT / 'results/derived/locked_test_v1_metrics.json').exists())"
         ),
         nbf.v4.new_markdown_cell(
             "## Recompute completed validation-run integrity and metrics\n\n"
@@ -140,7 +140,7 @@ def main() -> None:
         ),
         nbf.v4.new_code_cell(
             "freeze_path = ROOT / 'pretest_evaluation_freeze.json'\n"
-            "metrics_path = ROOT / 'runs/locked_test_v1/metrics.json'\n"
+            "metrics_path = ROOT / 'results/derived/locked_test_v1_metrics.json'\n"
             "if freeze_path.exists() and metrics_path.exists():\n"
             "    from evaluate_locked_test import preflight\n"
             "    frozen, freeze_sha = preflight()\n"
@@ -160,14 +160,14 @@ def main() -> None:
             "these maps are model-behavior diagnostics, not validated lesion boundaries."
         ),
         nbf.v4.new_code_cell(
-            "explanation_path = ROOT / 'runs/locked_test_v1/explanations/report.json'\n"
-            "explanation_audit_path = ROOT / 'runs/locked_test_v1/explanations/independent_audit.json'\n"
+            "explanation_path = ROOT / 'results/audits/locked_test_v1_explanations/report.json'\n"
+            "explanation_audit_path = ROOT / 'results/audits/locked_test_v1_explanations/independent_audit.json'\n"
             "if freeze_path.exists() and metrics_path.exists() and explanation_path.exists() and explanation_audit_path.exists():\n"
             "    import matplotlib.pyplot as plt\n"
             "    explanation_report = json.loads(explanation_path.read_text(encoding='utf-8'))\n"
             "    explanation_audit = json.loads(explanation_audit_path.read_text(encoding='utf-8'))\n"
             "    assert explanation_audit['status'] == 'pass' and explanation_audit['report_sha256'] == hashlib.sha256(explanation_path.read_bytes()).hexdigest()\n"
-            "    started_path = ROOT / 'runs/locked_test_v1/explanations/started.json'\n"
+            "    started_path = ROOT / 'results/derived/locked_test_v1_started.json'\n"
             "    assert explanation_report['status'] == 'complete' and explanation_report['started_sha256'] == hashlib.sha256(started_path.read_bytes()).hexdigest()\n"
             "    display(pd.DataFrame([{'seed': r['seed'], 'target_class': r['target_class'], 'shap_spearman': r['shap_spearman'], 'shap_top10_overlap': r['shap_top10_overlap'], 'shap_deletion_drop': r['shap_top_minus_bottom_drop']} for r in explanation_report['per_target']]).describe(include='all'))\n"
             "    first = explanation_report['per_target'][0]\n"

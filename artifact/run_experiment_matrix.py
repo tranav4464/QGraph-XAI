@@ -28,7 +28,7 @@ def run_dir(arm: str, seed: int, lr: float) -> Path:
 def candidate_lrs_for_arm(arm: str) -> tuple[float, ...]:
     """Return the protocol-prespecified rates available for this arm."""
     if arm in {"B6", "B7", "B8", "A1", "A2", "A3", "A5"}:
-        selection_path = Path("runs/phase7_common_lr_selection.json")
+        selection_path = Path("results/raw/phase7_common_lr_selection.json")
         if selection_path.exists():
             selection = json.loads(selection_path.read_text(encoding="utf-8"))
             return (float(selection["selected_head_lr"]),)
@@ -100,7 +100,7 @@ def main() -> None:
         print("Phase 4 handoff audit passed for all 30 real-validation runs", flush=True)
         legacy_dir = run_dir("B1", 11, 3e-4)
         logits_path = legacy_dir / "selected_val_logits.csv"
-        export_record_path = Path("runs/phase4_legacy_logits_export_audit.json")
+        export_record_path = Path("results/raw/phase4_legacy_logits_export_audit.json")
         prior_export = json.loads(export_record_path.read_text(encoding="utf-8")) if export_record_path.exists() else None
         logits_sha = hashlib.sha256(logits_path.read_bytes()).hexdigest() if logits_path.exists() else None
         export_hashes = {
@@ -159,7 +159,7 @@ def main() -> None:
             "selected_head_lr": chosen_lr,
             "split_lock_sha256": hashlib.sha256(split_lock.read_bytes()).hexdigest(),
         }
-        selection_path = Path("runs/phase7_common_lr_selection.json")
+        selection_path = Path("results/raw/phase7_common_lr_selection.json")
         selection_path.parent.mkdir(parents=True, exist_ok=True)
         selection_path.write_text(json.dumps(selection, indent=2), encoding="utf-8")
         learning_rates = (chosen_lr,)

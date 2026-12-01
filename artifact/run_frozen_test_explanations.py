@@ -19,7 +19,7 @@ os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 import numpy as np
 import torch
 
-from evaluate_locked_test import OUT as TEST_OUT, preflight, read_rows
+from evaluate_locked_test import DERIVED, OUT as TEST_OUT, preflight, read_rows
 from build_data_split import CLASSES
 from qgraph_xai.data import KvasirZipDataset, image_transform
 from qgraph_xai.explain import final_logit_grad_cam
@@ -30,7 +30,7 @@ from run_trained_validation_explanations import reset_downstream
 from select_explanation_cases import select_cases
 
 
-OUT = TEST_OUT / "explanations"
+OUT = Path("results/audits/locked_test_v1_explanations")
 
 
 def digest(path: Path) -> str:
@@ -46,8 +46,8 @@ def preflight_explanations() -> tuple[dict, dict, dict, dict, dict]:
     freeze, freeze_sha = preflight()
     if freeze.get("inference_rule", "original") != "original":
         raise RuntimeError("Final explanations must be adapted to the frozen non-original inference rule before test access")
-    metrics_path = TEST_OUT / "metrics.json"
-    selection_path = TEST_OUT / "explanation_case_selection.json"
+    metrics_path = DERIVED / "locked_test_v1_metrics.json"
+    selection_path = DERIVED / "locked_test_v1_explanation_case_selection.json"
     if not metrics_path.exists() or not selection_path.exists():
         raise FileNotFoundError("Completed locked metrics and deterministic explanation case selection are required")
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
@@ -60,7 +60,7 @@ def preflight_explanations() -> tuple[dict, dict, dict, dict, dict]:
         raise ValueError("Frozen B8 ensemble predictions changed")
     if selection["prediction_sha256"] != digest(ensemble_path) or selection["manifest_sha256"] != digest(manifest_path):
         raise ValueError("Explanation cases differ from frozen ensemble predictions or manifest")
-    if selection["split"] != "test" or Path(selection["prediction_csv"]) != ensemble_path:
+    if selection["split"] != "test" or Path(selection["prediction_csv"]).name != ensemble_path.name:
         raise ValueError("Explanation cases were not selected from the frozen test B8 ensemble")
     manifest = csv_rows(manifest_path)
     if metrics["image_count"] != len(manifest):

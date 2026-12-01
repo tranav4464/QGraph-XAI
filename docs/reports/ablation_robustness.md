@@ -6,9 +6,9 @@
 
 ## Inputs and integrity
 
-- Locked evaluation: `runs/locked_test_v1/metrics.json`
-- Frozen B8 explanations: `runs/locked_test_v1/explanations/report.json`
-- Independent explanation audit: `runs/locked_test_v1/explanations/independent_audit.json`
+- Locked evaluation: `results/derived/locked_test_v1_metrics.json`
+- Frozen B8 explanations: `results/audits/locked_test_v1_explanations/report.json`
+- Independent explanation audit: `results/audits/locked_test_v1_explanations/independent_audit.json`
 - Validation/test split and source hashes were checked by the evaluation and audit scripts.
 - Test evaluation used 1,200 real Kvasir v2 test images; no post-test model selection was performed.
 

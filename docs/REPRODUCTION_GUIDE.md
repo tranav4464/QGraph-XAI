@@ -38,7 +38,7 @@ The locked manifests, duplicate audit, class counts and split hashes are under `
 
 ## 4. Recorded evaluation
 
-The frozen locked-test records are under `artifact/runs/locked_test_v1/`. Run the independent verifier first. A full inference rerun requires the trained checkpoints, which are intentionally not included in the repository.
+The frozen locked-test records are under `artifact/results/raw/locked_test_v1/`. Run the independent verifier first. A full inference rerun requires the trained checkpoints, which are intentionally not included in the repository.
 
 ## 5. Manuscript and figures
 

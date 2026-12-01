@@ -24,7 +24,8 @@ from train_phase4 import evaluate, save_predictions
 
 
 FREEZE = Path("pretest_evaluation_freeze.json")
-OUT = Path("runs/locked_test_v1")
+OUT = Path("results/raw/locked_test_v1")
+DERIVED = Path("results/derived")
 REQUIRED = {"B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "A1", "A2", "A3"}
 
 
@@ -94,10 +95,12 @@ def preflight() -> tuple[dict, str]:
 
 def main() -> None:
     freeze, freeze_sha = preflight()
-    started_path = OUT / "started.json"
-    if (OUT / "metrics.json").exists():
+    started_path = DERIVED / "locked_test_v1_started.json"
+    metrics_path = DERIVED / "locked_test_v1_metrics.json"
+    if metrics_path.exists():
         raise FileExistsError("Locked-test metrics already exist; no adaptive rerun")
     OUT.mkdir(parents=True, exist_ok=True)
+    DERIVED.mkdir(parents=True, exist_ok=True)
     if started_path.exists():
         started = json.loads(started_path.read_text(encoding="utf-8"))
         if started["pretest_freeze_sha256"] != freeze_sha:
@@ -230,8 +233,8 @@ def main() -> None:
     }
     temporary = OUT / "metrics.tmp"
     temporary.write_text(json.dumps(result, indent=2), encoding="utf-8")
-    os.replace(temporary, OUT / "metrics.json")
-    print("Locked-test metrics complete for all frozen arms; see runs/locked_test_v1/metrics.json", flush=True)
+    os.replace(temporary, metrics_path)
+    print("Locked-test metrics complete for all frozen arms; see results/derived/locked_test_v1_metrics.json", flush=True)
 
 
 if __name__ == "__main__":

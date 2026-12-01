@@ -102,7 +102,7 @@ def main() -> None:
                           "references": [record["image_id"] for record in reference_records],
                           "complete_model_evaluations_per_shap_run": budget}, indent=2))
         return
-    out = Path("runs/phase8_trained_validation_explanations") / args.run_dir.name / f"refs{args.reference_count}_paths{args.paths_per_reference}_{'all' if args.all_cases else 'pilot'}"
+    out = Path("results/audits/phase8_trained_validation_explanations") / args.run_dir.name / f"refs{args.reference_count}_paths{args.paths_per_reference}_{'all' if args.all_cases else 'pilot'}"
     out.mkdir(parents=True, exist_ok=True)
     if (out / "report.json").exists():
         raise FileExistsError("Existing trained-validation explanation report must be reviewed before rerun")

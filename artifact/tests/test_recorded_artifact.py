@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "artifact" / "data" / "phase3"
-LOCKED = ROOT / "artifact" / "runs" / "locked_test_v1"
+LOCKED = ROOT / "artifact" / "results" / "raw" / "locked_test_v1"
+DERIVED = ROOT / "artifact" / "results" / "derived"
 
 
 class RecordedArtifactTests(unittest.TestCase):
@@ -30,7 +31,7 @@ class RecordedArtifactTests(unittest.TestCase):
         self.assertTrue(ids["val"].isdisjoint(ids["test"]))
 
     def test_locked_metrics_describe_twelve_arms(self):
-        metrics = json.loads((LOCKED / "metrics.json").read_text(encoding="utf-8"))
+        metrics = json.loads((DERIVED / "locked_test_v1_metrics.json").read_text(encoding="utf-8"))
         arms = metrics["arm_metrics"]
         self.assertEqual(len(arms), 12)
         self.assertIn(metrics["primary_comparator"], arms)

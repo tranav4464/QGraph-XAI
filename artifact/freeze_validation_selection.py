@@ -154,7 +154,7 @@ def main() -> None:
         "source_sha256": {name: sha256(Path(name)) for name in FROZEN_SOURCES},
         "explanation_protocol_sha256": sha256(explanation_path),
         "selected": selected,
-        "phase7_common_lr_selection_sha256": sha256(Path("runs/phase7_common_lr_selection.json")),
+        "phase7_common_lr_selection_sha256": sha256(Path("results/raw/phase7_common_lr_selection.json")),
         "primary_comparator": comparator,
         "primary_margin_absolute_macro_f1": 0.02,
         "planning_rule": "If validation paired-group 95% interval width exceeds 0.04, label the later primary test contrast exploratory for limited precision; this does not change the margin or comparator",
