@@ -16,6 +16,7 @@
 \hypersetup{hidelinks}
 \numberwithin{equation}{section}
 \linespread{1.28}
+\emergencystretch=3em
 \setlength{\parindent}{1.5em}
 \setlength{\parskip}{0.55em}
 \captionsetup{font=small,labelfont=bf}
@@ -63,7 +64,7 @@ On the locked test set, neither the graph nor the simulated circuit improved cla
 
 \section{Introduction}
 
-Colorectal cancer remains a major global health burden; the International Agency for Research on Cancer estimated more than 1.14 million new colorectal cases and more than 538,000 deaths worldwide for 2022 \cite{IARC2022Colorectum}. Colonoscopy is central to prevention because identification and removal of adenomatous polyps can reduce subsequent colorectal-cancer mortality \cite{Zauber2012Polypectomy}. That clinical context must be handled carefully in an image-classification study. Real-time computer-aided detection (CADe) systems are evaluated against patient- and procedure-level outcomes such as adenoma detection rate, histopathology, false alerts, withdrawal time, and safety. In contrast, this study classifies individual still images from a public research dataset; it does not detect polyps prospectively, perform histological diagnosis, or assess an endoscopist--AI workflow.
+Colorectal cancer remains a major global health burden; the International Agency for Research on Cancer estimated more than 1.14 million new colorectal cases and more than 538,000 deaths worldwide for 2022 \cite{IARC2022Colorectum}. Colonoscopy is central to prevention because identification and removal of adenomatous polyps can reduce subsequent colorectal-cancer mortality \cite{Zauber2012Polypectomy}. That clinical context must be handled carefully in an image-classification study. Real-time computer-aided detection (CADe) systems are evaluated against patient- and procedure-level outcomes such as adenoma detection rate, histopathology, false alerts, withdrawal time, and safety. Here we classify individual still images from a public research dataset; we do not detect polyps prospectively, perform histological diagnosis, or assess an endoscopist--AI workflow.
 
 The clinical distinction matters when choosing an outcome. A prospective study of real-time detection reported a higher adenoma detection rate, an endpoint that depends on the examination and the endoscopist's decisions \cite{Wang2019RealTimeCADe}. Our labels instead belong to individual archived frames. The endoscopy consensus calls for attention to data provenance, human interaction, and clinically relevant outcomes \cite{ASGE2025Consensus}; broader accounts of clinical AI make similar points about independent evaluation and workflow \cite{He2019PracticalAI,Kelly2019ClinicalImpact}. We therefore ask what the added graph and circuit do for image classification before drawing any inference about their use during an examination.
 
@@ -71,7 +72,7 @@ Polyps seen during colonoscopy differ in their biological potential. Some adenom
 
 Kvasir v2 spans eight image categories: anatomical landmarks, mucosal findings and views associated with polyp removal \cite{Pogorelov2017Kvasir,SimulaKvasirDataset}. The archive contains 1,000 images per category, but its public metadata do not tell us which frames came from the same patient or examination. HyperKvasir also shows that acquisition overlays, including ScopeGuide panels, may appear in related endoscopic material \cite{Borgli2020HyperKvasir}. We therefore grouped duplicates before splitting and examined whether a visible corner cue affected predictions.
 
-ImageNet-pretrained EfficientNet and ResNet architectures are established feature extractors \cite{Tan2019EfficientNet,He2016ResNet}. A published gastrointestinal classifier already combines EfficientNetB3 and ResNet50 with Swin features and Grad-CAM \cite{Dahan2025HybridGI}. Hybrid classical--quantum transfer learning also predates this study \cite{Mari2020QuantumTransfer}, as does a dual-backbone four-qubit gastrointestinal classifier on a different curated task \cite{Marzoug2025FQDN}. Neither the backbone pair, a simulated quantum head, nor the addition of a visual explanation is independently a novel contribution.
+ImageNet-pretrained EfficientNet and ResNet architectures are established feature extractors \cite{Tan2019EfficientNet,He2016ResNet}. A published gastrointestinal classifier already combines EfficientNetB3 and ResNet50 with Swin features and Grad-CAM \cite{Dahan2025HybridGI}. Hybrid classical--quantum transfer learning also predates our work \cite{Mari2020QuantumTransfer}, as does a dual-backbone four-qubit gastrointestinal classifier on a different curated task \cite{Marzoug2025FQDN}. Neither the backbone pair, a simulated quantum head, nor the addition of a visual explanation is independently a novel contribution.
 
 QGraph-XAI joins two image backbones to a 49-node spatial graph and a four-qubit variational classifier. This design raises two practical questions. Because the graph follows a regular image grid, could a spatial convolution do the same work? And because the circuit receives only four projected values, could a small classical head give the same result? We built spatial-convolution and node-MLP controls for the first question, and four-dimensional classical and parameter-matched sine heads for the second. The component comparisons, rather than the presence of familiar modules in one pipeline, determine what the experiment can claim.
 
@@ -81,7 +82,7 @@ We first compare the graph and four-qubit classifier with the corresponding spat
 
 The closest studies differ in archive version, labels, split construction, and controls. Those differences prevent a direct score ranking and leave the effect of this particular graph and circuit unresolved. Our experiment addresses that question with a single locked protocol and reports classwise errors, probability calibration, paired uncertainty, perturbation results, and attribution checks alongside the main comparison.
 
-Section 2 positions this study against related endoscopy, graph-learning, quantum-learning, and explanation literature; Section 3 specifies data governance, model components, controls, and statistical analyses; Section 4 reports the locked evaluation and audit results; Section 5 interprets those results and their limits; and Sections 6--7 record limitations, ethics, availability, and conclusions.
+Section 2 places our work against related endoscopy, graph-learning, quantum-learning, and explanation literature; Section 3 specifies data governance, model components, controls, and statistical analyses; Section 4 reports the locked evaluation and audit results; Section 5 interprets those results and their limits; and Sections 6--7 record limitations, ethics, availability, and conclusions.
 
 \section{Related work}
 
@@ -109,9 +110,9 @@ Table 1 shows which prior studies informed the backbone, graph, circuit and expl
 
 \begingroup
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.32}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}@{\hspace{0.5em}}>{\raggedright\arraybackslash}p{0.25\textwidth}@{\hspace{0.5em}}>{\raggedright\arraybackslash}p{0.27\textwidth}@{\hspace{0.5em}}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}@{\hspace{0.35em}}>{\raggedright\arraybackslash}p{0.24\textwidth}@{\hspace{0.35em}}>{\raggedright\arraybackslash}p{0.26\textwidth}@{\hspace{0.35em}}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
 \caption{Critical prior-art map. “Relationship” identifies why the reference informs a design or interpretation decision; the studies do not necessarily share an equivalent population, task, or evaluation protocol.}\\
 \toprule
 Study & Scope and methodological contribution & Relationship to this study & Critical limit for direct comparison \\
@@ -123,7 +124,7 @@ Study & Scope and methodological contribution & Relationship to this study & Cri
 \endhead
 Pogorelov et al. \cite{Pogorelov2017Kvasir} & Original Kvasir multi-class dataset paper & Establishes the eight-category image benchmark lineage & Dataset release paper, not our split protocol or a component ablation. \\
 Borgli et al. \cite{Borgli2020HyperKvasir} & Large GI image/video resource with acquisition context & Motivates source and cue awareness & Different archive and task composition; no direct benchmark equivalence. \\
-Dahan et al. \cite{Dahan2025HybridGI} & EfficientNetB3/ResNet50/Swin hybrid with Grad-CAM & Closest named-backbone/XAI precedent & Different fusion, evaluation protocol, and scope. \\
+Dahan et al. \cite{Dahan2025HybridGI} & \shortstack[l]{EfficientNetB3/\\ResNet50/\\Swin hybrid with\\Grad-CAM} & Closest named-backbone/XAI precedent & Different fusion, evaluation protocol, and scope. \\
 Marzoug et al. \cite{Marzoug2025FQDN} & Dual-backbone quantum-enhanced GI classifier & Closest quantum/GI architectural precedent & Different dataset/task and controls; cannot support a quantum-benefit inference here. \\
 Abdullah et al. \cite{Abdullah2026ViTHLNN} & ViT/HLNN hybrid with patch-adjacency GNN control & Demonstrates that patch/graph reasoning is prior art & Different encoder, preprocessing, and validation details. \\
 Tuba et al. \cite{Tuba2026SwarmGI} & Multi-backbone transfer-learning fusion for GI images & Shows fusion and the named backbones are not novel alone & Split/duplicate context differs; raw scores are non-comparable. \\
@@ -166,7 +167,7 @@ The eight categories have different biological and procedural meanings. The dyed
 \begin{table}[H]
 \centering
 \small
-\caption{Kvasir v2 categories and the interpretation boundary used in this study. The labels describe image categories supplied by the public dataset; they do not provide patient-level outcomes, histopathology, lesion contours or prospective procedure labels.}
+\caption{Kvasir v2 categories and the interpretation boundary used here. The labels describe image categories supplied by the public dataset; they do not provide patient-level outcomes, histopathology, lesion contours or prospective procedure labels.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{|l|l|l|l|}
 \hline
@@ -376,7 +377,31 @@ The adjacency is the same for every image. This is a deliberate constraint: unli
 
 \par\noindent\textbf{Four-qubit variational classifier}\par
 
-We map the pooled representation to four bounded angles $a_q=\pi\tanh((W_ag+b_a)_q)$ for $q=0,\ldots,3$. The encoder prepares $|\psi_0(a)\rangle=\bigotimes_{q=0}^{3}R_Y(a_q)|0\rangle$. Let $E=\operatorname{CNOT}_{3,0}\operatorname{CNOT}_{2,3}\operatorname{CNOT}_{1,2}\operatorname{CNOT}_{0,1}$, with operations applied in the right-to-left matrix order. For variational layer $l$, define $U_l=E\prod_{q=0}^{3}R_Z(\phi_{lq})R_Y(\theta_{lq})$, where independent-qubit factors commute. The measured state and four expectations are
+We map the pooled representation to four bounded angles. For $q=0,\ldots,3$,
+
+\begin{equation}
+a_q=\pi\tanh\!\left((W_ag+b_a)_q\right).
+\end{equation}
+
+The encoder prepares the initial state
+
+\begin{equation}
+|\psi_0(a)\rangle=\bigotimes_{q=0}^{3}R_Y(a_q)|0\rangle.
+\end{equation}
+
+We use a ring of controlled-NOT operations,
+
+\begin{equation}
+E=\operatorname{CNOT}_{3,0}\operatorname{CNOT}_{2,3}\operatorname{CNOT}_{1,2}\operatorname{CNOT}_{0,1},
+\end{equation}
+
+with operations applied in the right-to-left matrix order. For variational layer $l$,
+
+\begin{equation}
+U_l=E\prod_{q=0}^{3}R_Z(\phi_{lq})R_Y(\theta_{lq}),
+\end{equation}
+
+where the independent-qubit factors commute. The measured state and four expectations are
 
 \begin{equation}
 |\psi(a;\Theta)\rangle=U_2U_1|\psi_0(a)\rangle,\qquad z_q=\langle\psi(a;\Theta)|Z_q|\psi(a;\Theta)\rangle,\qquad \ell=W_oz+b_o\in\mathbb{R}^{8}.
@@ -928,7 +953,7 @@ The Kvasir labels do not locate lesions or link the images to histopathology. Kv
 
 The four-qubit circuit ran in an analytic simulator attached to the CNN and GCN pipeline. We did not run it on quantum hardware or measure a hardware efficiency benefit. Three initialization seeds show variation within the tested training setup; the bootstrap intervals refer to the locked image split and its duplicate groups.
 
-We retained the explanation settings and outputs so others can inspect the reported stability and randomization results. The maps remain attributions of this model, not lesion boundaries. A clinical explanation study would need annotated regions and readers who can assess whether the maps change decisions. Before releasing example frames, the authors must also review the dataset terms and any visible patient text or device overlays.
+We retained the explanation settings and outputs so others can inspect the reported stability and randomization results. The maps remain attributions of this model, not lesion boundaries. A clinical explanation study would need annotated regions and readers who can assess whether the maps change decisions. Before releasing example frames, we must also review the dataset terms and any visible patient text or device overlays.
 
 \section{Conclusion}
 
@@ -952,12 +977,12 @@ The authors extend their appreciation to the Deanship of Research and Graduate S
 
 \section*{Ethics statement}
 
-This study involved secondary analysis of the publicly available Kvasir v2 endoscopic image dataset. The dataset was used for research purposes in accordance with the terms provided by its custodians.
+We performed a secondary analysis of the publicly available Kvasir v2 endoscopic image dataset. We used the dataset for research purposes in accordance with the terms provided by its custodians.
 
 \section*{Data and code availability}
 
 Kvasir v2 is available from the official dataset source under its stated terms \cite{SimulaKvasirDataset}. We obtain the images from the Simula repository and do not redistribute them with this manuscript. The accompanying research materials contain the split manifests and hashes, preprocessing and model code, training configurations, frozen predictions, figure-generation code, software environment, and executable notebook. The permanent repository URL or DOI for these derived materials will be inserted here before submission; no identifier is asserted until the archive is created and verified.
 
 \bibliographystyle{unsrt}
-\bibliography{../artifact/references}
+\bibliography{../literature/qgraph_xai_references}
 \end{document}
