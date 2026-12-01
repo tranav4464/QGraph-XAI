@@ -3,7 +3,7 @@ import hashlib
 import subprocess
 from pathlib import Path
 
-root = Path(__file__).resolve().parent.parent
+root = Path(__file__).resolve().parent.parent.parent
 names = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode('utf-8').split('\0')
 names = sorted(n for n in names if n and n != 'RESULT_MANIFEST.sha256')
 lines = []
