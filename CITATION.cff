@@ -12,12 +12,12 @@ authors:
     given-names: Khushi
   - family-names: Sinha
     given-names: Anurag
-  - family-names: Anabousi
-    given-names: Wael
   - family-names: Lasisi
     given-names: Ayodele
   - family-names: Aseere
     given-names: Ali M.
   - family-names: Abdulmughni
     given-names: Husam H.
+  - family-names: Anabousi
+    given-names: Wael
 repository-code: "https://github.com/tranav4464/QGraph-XAI"
