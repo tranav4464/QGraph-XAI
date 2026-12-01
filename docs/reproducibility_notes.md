@@ -6,8 +6,8 @@ Author and project records retained outside the manuscript PDF.
 
 | Claim or procedure | Authoritative artifact | Status |
 |---|---|---|
-| Archive, quarantine, locked duplicate groups | [Phase 3 report](phase_3_dataset_data_integrity_report.md), `data/phase3/split_lock.json`, [split verifier](phase_3_verify_split.py) | Verified |
-| Real-image shape/gradient/resource mechanics | [Phase 4 report](phase_4_baseline_experiment_report.md), `runs/phase4_real_train_check_batch4.json`, [Phase 6 report](phase_6_qnn_design_verification_report.md) | Verified mechanics only |
+| Archive, quarantine, locked duplicate groups | [Phase 3 report](reports/dataset_integrity.md), `data/phase3/split_lock.json`, [split verifier](phase_3_verify_split.py) | Verified |
+| Real-image shape/gradient/resource mechanics | [Phase 4 report](reports/baseline_experiments.md), `runs/phase4_real_train_check_batch4.json`, [Phase 6 report](reports/quantum_circuit.md) | Verified mechanics only |
 | Validation-only arm selection and frozen scope | `pretest_freeze.json`, [validation-freeze script](freeze_validation_selection.py), Phase 4–7 reports | Completed before test access; selection evidence is preserved with configuration and source hashes. |
 | Architecture, graph, circuit and results figures | [figure/source builder](build_model_showcase_notebook.py), [method-figure script](figures/make_method_figures.py) | Source code and frozen artifacts identified; regeneration status recorded in the Phase 11 figure audit |
 | Reproducible notebook regeneration and development execution | [Notebook builder](build_reproducible_notebook.py), [execution verifier](verify_notebook_execution.py), `runs/notebook_execution_check.json` | The companion executes its selected reproducibility checks using real training-split images. Final manuscript tables are sourced from frozen JSON rather than regenerated during narrative writing. |

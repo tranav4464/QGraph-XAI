@@ -9,11 +9,11 @@ Research implementation for eight-class gastrointestinal endoscopic image classi
 - `evaluate_locked_test.py`: locked test evaluation.
 - `data/phase3/`: split manifests and dataset integrity records; no source images are included.
 - `pretest_freeze.json` and `explanation_protocol.json`: recorded experiment decisions.
-- `QGraph_XAI_reproducible_experiments.ipynb`: experiment companion notebook.
-- `phase_*_report.md`: selected experiment and evaluation reports.
+- `notebooks/reproducible_experiments.ipynb`: experiment companion notebook.
+- `docs/reports/`: selected experiment and evaluation reports.
 - `requirements.lock.txt`: recorded Python dependencies.
 - `runs/locked_test_v1/`: frozen aggregate metrics, ensemble and individual-seed predictions, and explanation JSON records. These support independent checks of the reported locked-test results.
-- `QGraph_XAI_internal_reproducibility_notes.md`: claim-to-artifact mapping and the recorded evaluation sequence.
+- `docs/reproducibility_notes.md`: claim-to-artifact mapping and the recorded evaluation sequence.
 - `figures/`: selected scripts for generating method figures.
 - `runs/phase4/` and `runs/phase7/`: per-run configuration, training history, selection record and validation predictions for available runs.
 - `manuscript/`: LaTeX manuscript and its figure assets; `references.bib` is in the repository root.

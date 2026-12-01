@@ -200,7 +200,7 @@ def main() -> None:
         "kernelspec": {"display_name": "QGraph-XAI (venv)", "language": "python", "name": "qgraph-xai"},
         "language_info": {"name": "python", "version": "3.10"},
     })
-    output = Path("QGraph_XAI_reproducible_experiments.ipynb")
+    output = Path("notebooks/reproducible_experiments.ipynb")
     nbf.write(notebook, output)
     print(f"Wrote {output} with {len(cells)} output-free cells")
 
