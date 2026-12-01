@@ -78,4 +78,4 @@ The figure-generation scripts and included figure assets are retained for audita
 python -m artifact.tools.generate_integrity_manifest
 ```
 
-Citation metadata are available in [`CITATION.cff`](CITATION.cff). The repository is currently a private research release candidate and has no public DOI or selected software license. The authors should choose the release license and access policy before public distribution.
+Citation metadata are available in [`CITATION.cff`](CITATION.cff). The software is released under the [MIT License](LICENSE). The repository has no public DOI; the manuscript and dataset remain subject to their respective publication and dataset terms.

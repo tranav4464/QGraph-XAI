@@ -1,5 +1,5 @@
 artifact_version=qgraph-xai-v1.0.0
-artifact_status=research-release-candidate
+artifact_status=research-release
 manifest=RESULT_MANIFEST.sha256
 manifest_scope=tracked Git content excluding RESULT_MANIFEST.sha256
 repository=https://github.com/tranav4464/QGraph-XAI

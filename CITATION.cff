@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, cite this repository and the paper when published."
 title: "QGraph-XAI: A Dual-Backbone Graph-Quantum Framework with Explainable AI for Eight-Class Gastrointestinal Endoscopic Image Classification"
 type: software
+license: MIT
 authors:
   - family-names: Tyagi
     given-names: Tranav
