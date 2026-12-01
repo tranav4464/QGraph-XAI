@@ -8,6 +8,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{longtable}
+\usepackage{tabularx}
 \usepackage{caption}
 \usepackage{fancyhdr}
 \usepackage{lastpage}
@@ -171,7 +172,7 @@ We use the official Kvasir v2 archive of 8,000 still images collected from gastr
 
 We interpret the eight categories according to their biological and procedural meanings. Dyed-lifted-polyps and dyed-resection-margins represent procedure-associated views; esophagitis and ulcerative-colitis represent inflammatory appearances; and normal-cecum, normal-pylorus and normal-z-line represent normal anatomical landmarks. Polyps is an image category containing polyp findings, but its label does not distinguish adenomatous from hyperplastic histology and does not provide a lesion mask. We therefore treat this taxonomy as clinically informative for visual benchmarking while recognizing that it is narrower than a clinical diagnostic endpoint. Table 2 summarizes the category meanings and the corresponding boundary of inference.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Kvasir v2 categories and the interpretation boundary used here. The labels describe image categories supplied by the public dataset; they do not provide patient-level outcomes, histopathology, lesion contours or prospective procedure labels.}
@@ -199,12 +200,13 @@ After quarantining the two conflicting records, we assigned 5,598 images to trai
 
 Our quarantine decision affects the denominator of every subsequent analysis. Retaining both conflicting records would ask a classifier to learn two labels for the same image bytes, while removing one copy after the split could leave its counterpart in another partition. We therefore resolved the conflict at the archive level, before selecting images for any model arm. The saved manifests identify the eligible files and the partition assigned to each duplicate group. This makes the reported 7,998-image population reproducible and lets us distinguish a difference in the archive from a difference caused by the model. We set the equal validation and test counts at the image-category level as a benchmark design choice, since the frequency of these eight categories in routine endoscopy is not represented by the archive.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Kvasir v2 image categories and locked split counts. The original archive is balanced at 1,000 images per listed class; two byte-identical, conflicting-label records were quarantined before split construction, yielding 7,998 eligible images. The two affected categories therefore have 699 training images. Image and duplicate-group separation should not be interpreted as patient-level separation because patient/examination identifiers are unavailable.}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{|l|l|l|l|l|}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 \hline
 Class & Original archive count & Training & Validation & Locked test \\
 \hline
@@ -218,13 +220,12 @@ polyps & 1,000 & 700 & 150 & 150 \\
 ulcerative-colitis & 1,000 & 700 & 150 & 150 \\
 \textbf{Eligible total} & \textbf{7,998} & \textbf{5,598} & \textbf{1,200} & \textbf{1,200} \\
 \hline
-\end{tabular}
-}
+\end{tabularx}
 \end{table}
 
 We show one source image per class in Figure 2 and the archive counts in Figure 3, before applying the eligibility and split rules.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -234,7 +235,7 @@ We show one source image per class in Figure 2 and the archive counts in Figure 
 
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -248,7 +249,7 @@ We show one source image per class in Figure 2 and the archive counts in Figure 
 
 We assign images to their duplicate-aware partitions before applying any image transform. All model arms then use the same training augmentation and the same deterministic validation and test transforms. No class-specific enhancement or label-guided crop enters the pipeline.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -420,7 +421,7 @@ The circuit does not receive image pixels. It receives four values projected fro
 
 The CNOT arrangement is a ring over four qubits, so every qubit participates in two entangling operations per variational layer. A1, A2 and A3 probe separate structural decisions: graph edges, entanglement, and circuit depth. They should not be read as a full factorial analysis of all ansatz choices. In particular, a failure of this ring does not refute other encodings, circuit depths, hardware noise models, or hybrid training schedules. Conversely, a point estimate favouring the ring would not establish a quantum-specific benefit because the comparison remains a small simulated model with classical input features and classical optimization.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -458,7 +459,7 @@ Circuit depth & A3 & B8 & One versus two variational layers & Does not determine
 \end{longtable}
 \endgroup
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Parameter counts for the principal comparison arms, obtained from the model definitions. B7, B8 and A2 are closely matched in total and Stage-A trainable parameters, whereas B2 is a strong single-backbone reference rather than a parameter-matched control. FLOPs, wall-clock time and peak memory were not measured in this experiment.}
@@ -482,7 +483,7 @@ A2 & 34,450,916 & 246,652 & No-entanglement circuit control \\
 
 We train each arm with initialization seeds 11, 23 and 47. Baseline arms B1-B5 evaluate head learning rates $10^{-4}$ and $3\times10^{-4}$. The graph and circuit arms use one common rate selected before their training: the rate with the higher unweighted mean selected-checkpoint validation macro-F1 across the 15 baseline arm-seed combinations, with ties favoring $10^{-4}$. The evaluated matrix contains 51 runs. Stage A freezes the pretrained backbones and trains the downstream head for at most 30 epochs. Stage B starts from the selected Stage A checkpoint, unfreezes EfficientNet's final feature block and ResNet `layer4`, and trains for at most 20 epochs. Earlier blocks remain frozen; pretrained BatchNorm running statistics remain in evaluation mode. Training uses class-unweighted cross-entropy, AdamW \cite{Loshchilov2019AdamW} with weight decay $10^{-4}$, backbone learning rate $3\times10^{-5}$, a three-epoch warm-up followed by cosine decay, physical batch 4, four-step accumulation to effective batch 16, gradient clipping at norm 1 and CUDA AMP. Early stopping patience is eight validation checks. DataLoader worker counts were recorded per run as a runtime setting; they affect throughput but not the data transformation or model definition.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -553,7 +554,7 @@ Output: immutable model, prediction, metric, and explanation artifacts
 
 The early corner-feature control reached 0.616 validation macro-F1 on real images, and the green panel remained visible after centre cropping in some frames. That result prompted a direct sensitivity check; it does not show that the trained CNN uses the panel. We masked the lower-left region covering 35\% of image height and half its width, compared it with a lower-right mask of equal area, and applied $\pm$20\% brightness and contrast edits. Both masks can obscure tissue, which is why their effects must be read together.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -639,7 +640,7 @@ Its 95\% percentile interval is obtained from 10,000 class-stratified paired boo
 
 with macro-F1 as the primary $m$. Lower-left masking is interpreted only against the equal-area lower-right control; a similar delta does not identify a unique causal overlay dependence. Every metric is therefore connected to its corresponding table, confusion/reliability figure or robustness plot rather than interpreted in isolation.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -649,7 +650,7 @@ with macro-F1 as the primary $m$. Lower-left masking is interpreted only against
 
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -673,7 +674,7 @@ The visual review of the archive prompted the corner-cue audit reported later. I
 
 Table 6 reports the frozen ensemble estimates, and Figure 12 shows the same macro-F1 contrasts graphically. The validation-selected ResNet50 baseline (B2) had the highest macro-F1 (92.48\%) and accuracy (92.50\%) among the tested arms. The dual-backbone fusion without graph processing (B3) did not exceed B2. The entanglement-removal ablation (A2) was the closest tested hybrid variant (92.23\% macro-F1), but it also remained below B2. Figures 13-16 juxtapose discrimination and calibration across all arms. These comparisons are descriptive estimates for the single locked split, not a ranking across external datasets or clinical settings.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -683,7 +684,7 @@ Table 6 reports the frozen ensemble estimates, and Figure 12 shows the same macr
 
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Locked-test ensemble metrics on 1,200 Kvasir v2 images (150 per class). ECE is a 10-bin expected calibration error; lower is better for ECE and cross-entropy. Bold face identifies the frozen primary comparator and the best value within a metric column, rather than a statistical-superiority declaration.}
@@ -709,7 +710,7 @@ A5 & GCN + matched 16-parameter sine head & 91.17 & 91.10 & 18.25 & 0.456 \\
 }
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -719,7 +720,7 @@ A5 & GCN + matched 16-parameter sine head & 91.17 & 91.10 & 18.25 & 0.456 \\
 
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -729,7 +730,7 @@ A5 & GCN + matched 16-parameter sine head & 91.17 & 91.10 & 18.25 & 0.456 \\
 
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -739,7 +740,7 @@ A5 & GCN + matched 16-parameter sine head & 91.17 & 91.10 & 18.25 & 0.456 \\
 
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -757,7 +758,7 @@ The B2 confusion matrix (Figure 18) and classwise metrics (Table 7; the B2 serie
 
 Those two error directions are not interchangeable. In the locked B2 matrix, more esophagitis images were assigned to normal-z-line than the reverse, even though both categories contribute equally to the test set. The classwise table also shows that B8 does not change this pair uniformly: its esophagitis F1 is close to B2's, while its normal-z-line F1 is slightly higher. At the same time, it loses more F1 in some of the categories that B2 classifies very well. This explains how a model can remain near 91\% macro-F1 yet fall short of the baseline overall. The table cannot tell us whether an individual misclassified frame reflects uncertain anatomy, image quality or an acquisition cue; resolving that would require image-level review under a separate, prespecified error-analysis protocol.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Per-class locked-test F1 for the primary ResNet50 comparator, the no-entanglement hybrid control, and the full variational circuit arm. Each class contributes 150 test images. The aggregate differences are not uniform: the circuit arm is close to B2 for esophagitis and normal-z-line but lower for several high-performing categories. These are class-conditional image-label results, not clinical sensitivity estimates for disease or lesion detection.}
@@ -779,7 +780,7 @@ ulcerative-colitis & 99.33 & 98.01 & 98.00 \\
 }
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -791,7 +792,7 @@ ulcerative-colitis & 99.33 & 98.01 & 98.00 \\
 
 Figure 17 should be read with the exact values in Table 7. B8 is close to B2 on esophagitis and normal-z-line: 79.86\% versus 79.72\%, and 81.65\% versus 81.50\%, respectively. Its larger losses occur elsewhere, including dyed-lifted-polyps (90.20\% versus 92.57\%), dyed-resection-margins (90.48\% versus 93.38\%) and ulcerative-colitis (98.00\% versus 99.33\%). Thus, the small gain on one difficult class does not offset losses distributed over several categories when each category receives equal weight in macro-F1. The figure also makes clear why the strong results for normal-pylorus and normal-cecum should not be taken as evidence that all eight decisions are equally reliable. We do not infer a pathological cause for these differences from the class labels alone; the archived images lack the examination and tissue information needed for that analysis.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -801,7 +802,7 @@ Figure 17 should be read with the exact values in Table 7. B8 is close to B2 on 
 
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -815,7 +816,7 @@ Table 6 and Figure 20 show a difference that macro-F1 alone misses. B6 had the l
 
 The two probability metrics answer related but distinct questions. Cross-entropy penalizes the probability assigned to the true category on each image; ECE groups predictions by their maximum class confidence and compares average confidence with observed accuracy within each bin. B6's lower values on both measures do not undo its lower macro-F1, because a model can assign more cautious probabilities while making more class-label errors. Conversely, B8's class labels can appear competitive while its confidence is poorly aligned with the frequency of correct predictions. We did not fit a temperature or another calibration adjustment on the locked test set. Figure 20 therefore shows the probabilities produced by the frozen ensembles, which is the relevant quantity for this comparison.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -831,7 +832,7 @@ We retained all three initialization seeds for each arm and report their member 
 
 The frozen robustness evaluation includes overlay/equal-area masking and brightness/contrast edits for both the primary comparator B2 and the full circuit arm B8 (Figure 21). For B8, macro-F1 changed from 91.40\% to 89.08\% under the lower-left overlay-targeted mask (-2.32 percentage points) and to 89.26\% under the equal-area lower-right control (-2.14 percentage points). Because the changes were similar, this experiment does not isolate a stronger dependence on the hypothesized overlay region than on a same-area control. The B2 bars provide the corresponding comparator sensitivity under the identical edits. Brightness and contrast changes of $\pm$20\% altered macro-F1 by no more than 0.44 percentage points in magnitude for B8. These perturbations are limited probes of input sensitivity: they do not establish robustness to new devices, centers, operators, patient populations, or video acquisition conditions.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -843,7 +844,7 @@ The frozen robustness evaluation includes overlay/equal-area masking and brightn
 
 Twenty-four deterministically selected real test cases across three B8 members produced 119 target-specific Grad-CAM/SHAP artifacts. Figure 22 shows examples selected by that fixed rule. Integrity and numerical checks passed. However, 117 of 119 SHAP maps were below the defined stability threshold and one Grad-CAM map failed the randomization criterion. The visualizations are therefore reported as reproducible attribution examples, not as evidence of lesion localization, biological mechanism or clinical trustworthiness.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -861,7 +862,7 @@ The B8 ensemble is the prespecified value for the primary comparison, yet its th
 
 Our probability ensemble should be compared with another ensemble evaluated on the same images, not with a best seed selected from a different study. We preserve the member predictions and their hashes so the aggregation can be checked. A replication should decide in advance whether its endpoint is member performance, ensemble performance or both. The present B8 result is an internal ensemble estimate, and its seed spread remains relevant when interpreting that estimate.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -871,7 +872,7 @@ Our probability ensemble should be compared with another ensemble evaluated on t
 
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -881,7 +882,7 @@ Our probability ensemble should be compared with another ensemble evaluated on t
 
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 
 \centering
 
@@ -895,16 +896,16 @@ Our probability ensemble should be compared with another ensemble evaluated on t
 
 We use published endoscopic-classification results as methodological context rather than as a common performance leaderboard. The cited studies differ in label taxonomy, Kvasir release, image eligibility, split unit, duplicate handling, access to the test set during model selection, and primary evaluation metric. For this reason, we do not rank these values directly. Instead, we use prior work to identify relevant architectural precedents and evaluation practices. Our numerical comparison is restricted to the QGraph-XAI arms evaluated under the same frozen, duplicate-aware Kvasir v2 protocol \cite{Dahan2025HybridGI,Marzoug2025FQDN,Abdullah2026ViTHLNN,Tuba2026SwarmGI,Zhen2026GraphGI,Siddiqui2025EnsembleGI,Kamble2026InterpretableGI,Gu2026PolypBenchmark,Demirbas2024ConvMixerGI,Park2023GANEndoscopy}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Qualitative comparison with ten published endoscopic-classification studies. We retain the source-specific numerical values and protocol details in Supplementary Table S1; because the datasets, label sets, split units, and metrics differ, those values are not rank-ordered in the main manuscript.}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{|l|l|l|l|l|}
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 \hline
 Study & Dataset / classes & Reported classification statistic & Statistical or protocol detail & Relation to present test \\
 \hline
-Study & Dataset/task context & Methodological relevance & Protocol distinction & Relation to QGraph-XAI \\
 Dahan et al. \cite{Dahan2025HybridGI} & Kvasir gastrointestinal classification & Dual-backbone and stacking precedent & Reported archive descriptions and ablations require protocol matching & Motivates a controlled dual-backbone comparison \\
 Marzoug et al. \cite{Marzoug2025FQDN} & Curated gastrointestinal image classification & Variational/quantum classification precedent & Four-class, multi-source evaluation & Motivates a matched classical control for the quantum head \\
 Abdullah et al. \cite{Abdullah2026ViTHLNN} & Kvasir v2 eight-class classification & Patch and graph reasoning precedent & Split and preprocessing differ from the present protocol & Informs feature-region graph construction \\
@@ -916,8 +917,7 @@ Gu et al. \cite{Gu2026PolypBenchmark} & Kvasir subset classification & Backbone 
 Demirbaş et al. \cite{Demirbas2024ConvMixerGI} & Kvasir-derived gastrointestinal task & Spatial-mixing precedent & Label taxonomy and evaluation unit differ & Provides a non-graph spatial baseline precedent \\
 Park et al. \cite{Park2023GANEndoscopy} & Kvasir v2 classification & Augmentation and ResNet precedent & No equivalent locked-test protocol verified & Informs augmentation-control interpretation \\
 \hline
-\end{tabular}
-}
+\end{tabularx}
 \end{table}
 
 \section{Interpretation and practical implications}
