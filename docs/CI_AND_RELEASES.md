@@ -6,3 +6,4 @@ The workflow is deliberately separate from full model retraining: it does not do
 
 Release tags use semantic versioning. `v1.0.0-rc1` records the release candidate and `v1.0.0` identifies the MIT-licensed research artifact release. The manuscript and Kvasir v2 dataset remain subject to their own publication and dataset terms.
 
+

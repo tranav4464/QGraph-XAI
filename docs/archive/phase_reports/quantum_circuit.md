@@ -38,3 +38,4 @@ The primary full-model comparison remains B8 versus the validation-best nonquant
 
 **Gate:** HOLD until the required B7/B8/A2/A3 runs and validation controls finish, or a technical failure and scope pivot are documented before test use.
 
+

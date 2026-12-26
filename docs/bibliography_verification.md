@@ -56,3 +56,4 @@ Five additional primary research records were added for the post-results compari
 | `Demirbas2024ConvMixerGI` | [Published full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11056348/) | The source's six-label class table reports 93.37% accuracy and 93.42% macro-F1; its merged normal category differs from the eight-class taxonomy. |
 | `Park2023GANEndoscopy` | [IEEE Access original article](https://ieeexplore.ieee.org/ielx7/6287639/10005208/10122914.pdf) | Kvasir-v2 no-augmentation ResNet50 row gives accuracy 0.9387; the inspected design uses an 80/20 train/validation division without a verified independent locked test. |
 
+

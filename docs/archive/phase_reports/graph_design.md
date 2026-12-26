@@ -30,3 +30,4 @@ The real-image batch-four check measured equal total and trainable parameter cou
 
 **Gate:** HOLD until B3â€“B6 and A1 have validation logs/checkpoints under the common protocol, selected controls are frozen, and any edge-effect claim has a direct estimate.
 
+
