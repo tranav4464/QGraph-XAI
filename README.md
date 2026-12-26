@@ -1,69 +1,62 @@
-# QGraph-XAI research artifact
+﻿# QGraph-XAI
 
-This repository contains the code, locked evaluation records, explanations, figures, bibliography, and manuscript source for **QGraph-XAI**, a dual-backbone graph and simulated four-qubit classifier for eight-class gastrointestinal endoscopic image classification on Kvasir v2.
+Reviewer-facing reproducibility release for **QGraph-XAI**, a dual-backbone graph and simulated four-qubit classifier for eight-class gastrointestinal endoscopic image classification on Kvasir v2.
 
-The release is designed for reviewer inspection and reproducibility. It separates original recorded outputs from derived metrics and audit reports, while keeping the manuscript and its cited evidence traceable.
+## What this repository contains
 
-## Contents
+| Directory | Purpose |
+|---|---|
+| `src`-style package: `qgraph_xai/` | Reusable data, model, metric, robustness, and explanation modules |
+| `data/phase3/` | Locked split manifests, duplicate-group decisions, and integrity records |
+| `results/raw/` | Recorded prediction files and training records |
+| `results/derived/` | Frozen metrics and selected-case summaries |
+| `results/audits/` | Explanation and independent audit records |
+| `scripts/` | Reproduction, training, evaluation, freeze, and audit entry points |
+| `tests/` | Component-contract and recorded-artifact tests |
+| `configs/` | Frozen protocol and selection configuration |
+| `notebooks/` | Reproducibility companion notebook |
+| `figures/` | Figure-generation source |
+| `manuscript/` | LaTeX manuscript and figures used in the article |
+| `literature/` | Bibliography and citation verification |
+| `docs/` | Reproduction guide, result map, and archived phase reports |
 
-- `artifact/qgraph_xai/` — data, model, metrics, robustness, and explanation modules.
-- `artifact/data/phase3/` — split manifests, duplicate-group decisions, and integrity records.
-- `artifact/results/` — raw predictions, derived metrics, and explanation audits.
-- `artifact/tests/` — integrity and component-contract tests.
-- `artifact/tools/` — result verification, notebook, and manifest utilities.
-- `manuscript/` — LaTeX source and figures used in the article.
-- `literature/` — manuscript bibliography and citation verification record.
-- `docs/` — reproduction instructions and result-to-artifact mapping.
+## Scope of the release
 
-## Environment
+The repository is designed for journal reviewers and independent verification. It includes the exact recorded predictions and metrics used in the manuscript. It does not claim a new clinical deployment or quantum speedup: the four-qubit circuit is simulated, and Kvasir v2 does not provide patient or examination identifiers.
 
-The reference environment uses Python 3.10. Install the pinned dependencies from the artifact directory:
+The public release does not redistribute Kvasir v2 images or trained checkpoints. Obtain Kvasir v2 from the [official Simula Research Laboratory distribution](https://datasets.simula.no/kvasir/). Checkpoint-dependent retraining is optional; the recorded-result audit runs without checkpoints.
 
-```text
-cd artifact
-python -m venv .venv
-python -m pip install --upgrade pip
-python -m pip install -r requirements.lock.txt
-```
-
-Kvasir v2 must be obtained separately from the [official Simula Research Laboratory distribution](https://datasets.simula.no/kvasir/). The images and trained checkpoints are not redistributed in this repository.
-
-## Fast verification
+## Quick verification
 
 From the repository root:
 
-```text
-python -m artifact.tools.verify_recorded_results
-python -m unittest discover -s artifact/tests -p "test_*.py"
+```bash
+python -m pip install -r requirements/requirements.lock.txt
+python tools/verify_recorded_results.py
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-These commands verify the included split, predictions, metrics, explanation records, and integrity manifest. They audit the recorded experiment; they do not claim a fresh training or inference run.
+The verifier checks all 12 frozen arms against the locked test manifest and stored metrics. The tests validate model components and artifact integrity; they do not silently retrain models.
 
-## Reproduction and results
+## Reproduction path
 
-The primary locked-test comparison is **B8 versus B2**. The remaining arms provide component and control evidence. Frozen metrics are stored in `artifact/results/derived/`, raw predictions in `artifact/results/raw/`, and explanation audits in `artifact/results/audits/`.
+Read [`docs/REPRODUCTION_GUIDE.md`](docs/REPRODUCTION_GUIDE.md) first. The primary comparison is B8 versus B2; the remaining arms are component and control evidence. The complete result-to-file mapping is in [`docs/RESULTS_MAP.md`](docs/RESULTS_MAP.md).
 
-For the complete workflow, see [`docs/REPRODUCTION_GUIDE.md`](docs/REPRODUCTION_GUIDE.md), [`docs/DATA_AND_CHECKPOINTS.md`](docs/DATA_AND_CHECKPOINTS.md), and [`docs/RESULTS_MAP.md`](docs/RESULTS_MAP.md).
+Build the manuscript with:
 
-The four-qubit circuit is simulated. Because the public archive does not provide patient or examination identifiers, the reported results support image-benchmark evaluation rather than patient-level clinical deployment.
-
-## Manuscript
-
-Build the article from the manuscript directory with:
-
-```text
+```bash
 cd manuscript
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The manuscript figures are included under `manuscript/figures/`; figure-generation source is retained under `artifact/figures/`.
+## Integrity and citation
 
-## Integrity, citation, and license
+`RESULT_MANIFEST.sha256` records the SHA-256 digest of every tracked release file. After an intentional release change, stage the files and run:
 
-`RESULT_MANIFEST.sha256` records SHA-256 digests for the tracked release files. Regenerate it after an intentional release change with:
-
-```text
-python -m artifact.tools.generate_integrity_manifest
+```bash
+python tools/generate_integrity_manifest.py
+git add RESULT_MANIFEST.sha256
 ```
 
-Citation metadata are provided in [`CITATION.cff`](CITATION.cff). The software is released under the [MIT License](LICENSE). The manuscript and Kvasir v2 dataset remain subject to their respective publication and dataset terms.
+Citation metadata are in [`CITATION.cff`](CITATION.cff). Software is released under the MIT License. The manuscript and Kvasir v2 dataset remain subject to their respective terms.
+

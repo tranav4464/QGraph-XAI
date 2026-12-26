@@ -1,4 +1,4 @@
-# Bibliography verification log
+﻿# Bibliography verification log
 
 **Status:** Working manuscript bibliography, first core checked 3 November 2026 and expanded 24 November 2026. [The BibTeX file](../literature/qgraph_xai_references.bib) currently contains 51 cited references. The cross-study statistics in Table 6 are contextual and retain each paper's protocol qualifications.
 
@@ -10,7 +10,7 @@
 | `SimulaKvasirDataset` | [Official Simula Kvasir page](https://datasets.simula.no/kvasir/) | Dataset version/download source; archive hash and split are locally audited, not supplied by this citation. |
 | `Borgli2020HyperKvasir` | [Scientific Data article](https://www.nature.com/articles/s41597-020-00622-y), [PubMed author record](https://pubmed.ncbi.nlm.nih.gov/32859981/) | Title, journal 7:283, DOI, source-related GI imagery and ScopeGuide cue. All 19 authors are now entered in the working BibTeX from the PubMed record. |
 | `He2016ResNet` | [CVF CVPR paper](https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html) | Four authors, title, 2016 conference and residual architecture. |
-| `Tan2019EfficientNet` | [PMLR paper](https://proceedings.mlr.press/v97/tan19a.html) | Two authors, ICML 2019, PMLR 97:6105–6114 and EfficientNet family. |
+| `Tan2019EfficientNet` | [PMLR paper](https://proceedings.mlr.press/v97/tan19a.html) | Two authors, ICML 2019, PMLR 97:6105â€“6114 and EfficientNet family. |
 | `Kipf2017GCN` | [ICLR author manuscript](https://arxiv.org/abs/1609.02907) | Two authors, title, ICLR 2017 and graph convolution. |
 | `Selvaraju2017GradCAM` | [CVF ICCV paper](https://openaccess.thecvf.com/content_ICCV_2017/papers/Selvaraju_Grad-CAM_Visual_Explanations_ICCV_2017_paper.pdf) | Six authors, title, 2017 and gradient-weighted class activation maps. |
 | `Lundberg2017SHAP` | [NeurIPS proceedings](https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html) | Two authors, title, volume 30 and additive Shapley explanation framework. |
@@ -22,12 +22,12 @@
 | `Tuba2026SwarmGI` | [Biomimetics full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13509888/) | Five authors, 11(8):541, DOI, four-backbone fusion including EfficientNetB3 and ResNet50, and reported fusion underperformance relative to DenseNet121. Authors disclose 29 train/test near-duplicate pairs and no patient/video grouping; do not treat its split as leakage-free or compare scores directly. |
 | `Zhen2026GraphGI` | [Frontiers publisher full text](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.1734299/full) | Eight full authors, Frontiers in Physiology 17:1734299, DOI. Graph nodes are **whole-image embeddings**, linked by cross-image similarity; its six-class task is distinct from this study's 49 within-image regions and eight classes. |
 | `Huang2021PowerOfData` | [Nature Communications](https://www.nature.com/articles/s41467-021-22539-9), [PubMed record](https://pubmed.ncbi.nlm.nih.gov/33976136/) | Seven authors, Nature Communications 12:2631, DOI. Provides a theoretical and empirical framework for assessing prediction advantage; emphasizes that classical learners can be competitive when data are provided. Its engineered quantum-derived datasets are not comparable to Kvasir. |
-| `Boland2024MedicalShortcuts` | [PMLR proceedings page](https://proceedings.mlr.press/v250/boland24a.html) | Four authors, MIDL 2024, PMLR 250:131–150. Uses prediction depth and KL divergence to localize shortcut feature manifestations across several shortcut types, architectures and datasets. The method is not run here; cited to motivate direct shortcut controls and avoid overinterpreting the green proxy. |
+| `Boland2024MedicalShortcuts` | [PMLR proceedings page](https://proceedings.mlr.press/v250/boland24a.html) | Four authors, MIDL 2024, PMLR 250:131â€“150. Uses prediction depth and KL divergence to localize shortcut feature manifestations across several shortcut types, architectures and datasets. The method is not run here; cited to motivate direct shortcut controls and avoid overinterpreting the green proxy. |
 | `Ly2024ShortcutDABIS` | [npj Digital Medicine](https://www.nature.com/articles/s41746-024-01118-4), [PubMed record](https://pubmed.ncbi.nlm.nih.gov/38744921/) | Eleven authors, 7:124, DOI. Reports acquisition-bias shortcut effects across 13 datasets/modalities and recommends independent-site validation. Its proposed shuffled-signal calibration assumptions are not validated on Kvasir and are not used to estimate this project's external performance. |
 | `Arun2021SaliencyTrust` | [Radiology: Artificial Intelligence](https://pubs.rsna.org/doi/10.1148/ryai.2021200267), [PMC full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC8637231/) | Thirteen authors, 3(6):e200267, DOI. Tests localization utility, weight-randomization sensitivity, repeatability and reproducibility on two chest-radiograph tasks; all eight studied saliency methods failed at least one criterion. These are radiology findings, used as methodological caution, not as direct endoscopy results. |
-| `Tomsett2020SaliencyMetrics` | [AAAI proceedings](https://ojs.aaai.org/index.php/AAAI/article/view/6064) | Five authors, AAAI 2020 34(4):6021–6029, DOI. Finds saliency-fidelity metrics can be inconsistent and statistically unreliable; supports reporting concrete checks and interpreting them narrowly. |
+| `Tomsett2020SaliencyMetrics` | [AAAI proceedings](https://ojs.aaai.org/index.php/AAAI/article/view/6064) | Five authors, AAAI 2020 34(4):6021â€“6029, DOI. Finds saliency-fidelity metrics can be inconsistent and statistically unreliable; supports reporting concrete checks and interpreting them narrowly. |
 
-## Phase 11 bibliography-expansion addendum — 23 November 2026
+## Phase 11 bibliography-expansion addendum â€” 23 November 2026
 
 The records below were checked against the linked primary publisher, PubMed, institutional, or official dataset source during manuscript reconstruction. This addendum records source identity and narrow permitted use; it does not remove the need for final reference-style and citation-context review.
 
@@ -44,7 +44,7 @@ The records below were checked against the linked primary publisher, PubMed, ins
 
 **Final bibliography controls:** Recheck every long author list against publisher metadata; audit every final citation for claim-to-source fit; retain only actually cited records; and convert to the target journal's verified style after that journal is named. Do not treat a DOI or abstract alone as proof of comparable results. The `SimulaKvasirDataset` record is an official living dataset webpage rather than a dated publication, so it intentionally has no publication year; its access date is recorded in the BibTeX note.
 
-## Published-study comparison addendum — 24 November 2026
+## Published-study comparison addendum â€” 24 November 2026
 
 Five additional primary research records were added for the post-results comparison. Their reported statistics were checked against the linked source and the mismatch between some published protocols is stated in Table 6.
 
@@ -52,6 +52,7 @@ Five additional primary research records were added for the post-results compari
 |---|---|---|
 | `Siddiqui2025EnsembleGI` | [PeerJ Computer Science full text](https://peerj.com/articles/cs-2809/) | Abstract assigns 98.45% to Kvasir v2, while article Table 4 assigns 97.83% to v2. Table 6 retains both as an unresolved source-internal discrepancy. |
 | `Kamble2026InterpretableGI` | [PubMed publisher record](https://pubmed.ncbi.nlm.nih.gov/41380180/) | Eight-class Kvasir; reported test accuracy 94.25%, precision 94.29%, recall 94.24%; split matching not established. |
-| `Gu2026PolypBenchmark` | [Diagnostics publisher full text](https://www.mdpi.com/2075-4418/16/14/2182) | Five-class Kvasir subset; five-fold mean accuracy 95.90 ± 0.35% EfficientNetB3 and 91.74 ± 0.74% ResNet50. Not the current eight-class task. |
+| `Gu2026PolypBenchmark` | [Diagnostics publisher full text](https://www.mdpi.com/2075-4418/16/14/2182) | Five-class Kvasir subset; five-fold mean accuracy 95.90 Â± 0.35% EfficientNetB3 and 91.74 Â± 0.74% ResNet50. Not the current eight-class task. |
 | `Demirbas2024ConvMixerGI` | [Published full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11056348/) | The source's six-label class table reports 93.37% accuracy and 93.42% macro-F1; its merged normal category differs from the eight-class taxonomy. |
 | `Park2023GANEndoscopy` | [IEEE Access original article](https://ieeexplore.ieee.org/ielx7/6287639/10005208/10122914.pdf) | Kvasir-v2 no-augmentation ResNet50 row gives accuracy 0.9387; the inspected design uses an 80/20 train/validation division without a verified independent locked test. |
+

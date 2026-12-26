@@ -1,4 +1,4 @@
-# Phase 9 — Ablation, Shortcut, Robustness, and Explainability Synthesis
+﻿# Phase 9 â€” Ablation, Shortcut, Robustness, and Explainability Synthesis
 
 ## Status
 
@@ -25,7 +25,7 @@ The integrated candidate does not outperform the frozen B2 comparator on the loc
 
 ## Robustness evidence
 
-For B8, overlay masking reduced macro-F1 from 91.40% to 89.08%; an equal-area mask reduced it to 89.26%. Brightness and contrast edits produced changes between −0.44 and +0.10 percentage points. These are sensitivity observations, not proof of clinical lesion localization or causal feature use.
+For B8, overlay masking reduced macro-F1 from 91.40% to 89.08%; an equal-area mask reduced it to 89.26%. Brightness and contrast edits produced changes between âˆ’0.44 and +0.10 percentage points. These are sensitivity observations, not proof of clinical lesion localization or causal feature use.
 
 ## Explainability evidence
 
@@ -55,3 +55,4 @@ Therefore, explanations are retained as technical attribution diagnostics only. 
 ## Handoff to Phase 10
 
 Use the locked metrics, paired contrasts, robustness tables, explanation report, and audit as immutable inputs. Write the manuscript and notebook from these artifacts, explicitly reporting null/negative findings and dataset limitations.
+

@@ -1,4 +1,4 @@
-# Archived phase reports
+﻿# Archived phase reports
 
 These reports document the staged development process that preceded the released
 locked-test artifact. They are retained for provenance, but they are not current
@@ -10,5 +10,8 @@ For the current release, use:
 
 - [`docs/REPRODUCTION_GUIDE.md`](../../REPRODUCTION_GUIDE.md) for execution;
 - [`docs/RESULTS_MAP.md`](../../RESULTS_MAP.md) for authoritative result locations;
-- [`artifact/results/derived/`](../../../artifact/results/derived/) for frozen metrics;
-- [`artifact/results/audits/`](../../../artifact/results/audits/) for explanation audits.
+- [`results/derived/`](../../../results/derived/) for frozen metrics;
+- [`results/audits/`](../../../results/audits/) for explanation audits.
+
+
+

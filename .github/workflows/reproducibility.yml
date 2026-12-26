@@ -1,4 +1,4 @@
-name: Reproducibility audit
+﻿name: Reproducibility audit
 
 on:
   push:
@@ -21,7 +21,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install CPU test dependencies
         run: python -m pip install --upgrade pip && python -m pip install numpy scipy torch torchvision pennylane
-      - name: Run artifact tests
-        run: python -m unittest discover -s artifact/tests -p "test_*.py"
+      - name: Run public artifact tests
+        run: python -m unittest discover -s tests -p "test_*.py"
       - name: Verify recorded results
-        run: python -m artifact.tools.verify_recorded_results
+        run: python tools/verify_recorded_results.py
+
+
+
